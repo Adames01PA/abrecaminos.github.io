@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulación de Mi Caja Digital | AbreCaminos</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef1f7;--ink:#14213d;--muted:#5b6785;--card:#fff;--line:#d9e0f0;--ok:#14a86b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--ink:#eaf0ff;--muted:#9aa8c9;--card:#1a2238;--line:#2a3555}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:transparent;color:var(--ink);font-family:"Nunito","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 4px 18px}
+h1{font-size:1.25rem;margin:0;text-align:center}
+.sub{margin:0;color:var(--muted);font-size:.9rem;text-align:center;max-width:340px}
+.phone{width:min(340px,100%);height:620px;border-radius:38px;background:#0b0f1c;padding:10px;box-shadow:0 18px 40px rgba(10,30,70,.35)}
+.screen{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:#fff;color:#14213d;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;padding:9px 18px 4px;font-size:.7rem;font-weight:700}
+.bar{display:flex;align-items:center;gap:8px;margin:2px 10px 6px;background:#eef1f6;border-radius:20px;padding:7px 12px;font-size:.78rem}
+.url{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:700}
+.tabs{border:2px solid #555;border-radius:5px;font-size:.6rem;padding:0 4px;font-weight:800}
+.page{flex:1;overflow-y:auto;display:flex;flex-direction:column;background:#f6f8fc}
+.pad{padding:10px 16px;display:flex;flex-direction:column;gap:9px}
+.wall{flex:1;background:linear-gradient(170deg,#3d6bff,#7b3fe4 60%,#ff7a59);display:flex;flex-direction:column;justify-content:flex-end;padding:22px 18px 16px;color:#fff}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px;text-align:center}
+.app{background:none;border:0;color:#fff;font-family:inherit;font-size:.62rem;cursor:pointer}
+.app i{display:flex;width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.9);align-items:center;justify-content:center;font-style:normal;font-size:1.6rem;margin:0 auto 4px}
+.glogo{text-align:center;font-size:2.2rem;font-weight:800;letter-spacing:-1px;margin:26px 0 14px;color:#4285f4}
+.sbox{border:1px solid #ccd3e0;border-radius:26px;padding:12px 16px;font-size:.9rem;color:#8795ad;background:#fff;cursor:pointer;margin:0 16px}
+.sbox.on{color:#14213d;font-weight:600}
+.sug{padding:11px 16px;border-bottom:1px solid #eef1f6;font-size:.88rem;cursor:pointer;background:#fff;border:0;border-bottom:1px solid #eef1f6;font-family:inherit;text-align:left;width:100%;color:inherit}
+.res{padding:8px 16px;cursor:pointer;background:#fff;border:0;border-bottom:1px solid #eef1f6;text-align:left;font-family:inherit;color:inherit;width:100%}
+.res small{color:#5a6a85;display:block;font-size:.68rem}.res b{color:#1a0dab;font-size:.9rem;display:block;margin:1px 0}.res p{margin:2px 0 0;font-size:.74rem;color:#4a5568}
+.ad{font-size:.62rem;font-weight:800;border:1px solid #333;border-radius:4px;padding:0 3px;margin-right:5px}
+.hd311{background:linear-gradient(160deg,#0b3d91,#0a8f8f);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.hd311 b{font-size:1.5rem;letter-spacing:-1px}.hd311 span{font-size:.7rem;line-height:1.2}
+.ban{background:#fff4d6;border:1px solid #f2d27a;border-radius:10px;padding:8px 10px;font-size:.74rem}
+.hdt{font-weight:800;font-size:1rem}
+.lbl{font-size:.74rem;font-weight:800;margin-bottom:-4px}
+.inp{border:1.5px solid #c8d1e3;background:#fff;border-radius:10px;padding:11px 12px;font-size:.86rem;color:#8795ad;cursor:pointer;min-height:42px;line-height:1.4}
+.inp.fill{color:#14213d;font-weight:600;border-color:#0b3d91}
+.btn{background:#0b3d91;color:#fff;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:.9rem;font-family:inherit;cursor:pointer;width:100%}
+.btn.org{background:#f28c00}.btn.red{background:#d6282c}.btn.off{background:#b9c4e0}.btn.ghost{background:#e3eaff;color:#0b3d91}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid #c8d1e3;border-radius:12px;padding:10px 12px;font-size:.82rem;cursor:pointer;background:#fff;font-family:inherit;color:inherit;width:100%;text-align:left}
+.opt small{display:block;color:#6b7694;font-size:.68rem;font-weight:400}
+.opt i{width:16px;height:16px;border-radius:50%;border:2px solid #8795ad;flex:none}
+.opt.chk i{border-radius:4px}
+.opt.sel{border-color:#0b3d91;background:#eef3ff;font-weight:700}.opt.sel i{background:#0b3d91;border-color:#0b3d91}
+.okb{background:#e5f6ee;border:1px solid #b7e4cf;border-radius:10px;padding:9px 12px;font-size:.8rem;font-weight:700}
+.alert{background:#fde8e8;border:2px solid #d6282c;border-radius:12px;padding:12px;font-size:.84rem;line-height:1.5}
+.map{height:170px;border-radius:12px;background:linear-gradient(#dfe9d8,#cfdfc4);border:1px solid #c8d1e3;position:relative;overflow:hidden}
+.map:before{content:"";position:absolute;left:-10%;top:45%;width:120%;height:22px;background:#fff;transform:rotate(-8deg)}
+.map:after{content:"";position:absolute;left:55%;top:-10%;width:20px;height:120%;background:#fff;transform:rotate(10deg)}
+.pin{position:absolute;left:46%;top:30%;font-size:2rem;z-index:2}
+.thumb{height:90px;border-radius:12px;background:linear-gradient(135deg,#8a8f98,#4a4f57);display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:#fff}
+.sum{background:#fff;border:1px solid #e1e7f5;border-radius:12px;padding:8px 12px;font-size:.78rem}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #eef1f6}.sum div:last-child{border:0}.sum b{text-align:right}
+.case{background:#fff;border:2px dashed #0b3d91;border-radius:12px;text-align:center;padding:12px}
+.case b{display:block;font-size:1.2rem;color:#0b3d91;letter-spacing:.5px}
+.tl{display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid #e1e7f5;border-radius:12px;padding:10px 14px}
+.tl div{display:flex;gap:10px;align-items:center;font-size:.8rem;padding:6px 0;color:#8795ad}
+.tl i{width:16px;height:16px;border-radius:50%;background:#d9e0f0;flex:none}
+.tl .d{color:#14213d}.tl .d i{background:#14a86b}.tl .n{color:#14213d;font-weight:800}.tl .n i{background:#f28c00}
+.toast{position:absolute;left:14px;right:14px;bottom:56px;background:#14213d;color:#fff;border-radius:12px;padding:10px 12px;font-size:.76rem;z-index:6}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:22px;z-index:4}
+.dlg{background:#fff;border-radius:20px;padding:18px;width:100%;display:flex;flex-direction:column;gap:8px;text-align:center;font-size:.86rem}
+.dlg button{background:#f1f4fb;border:0;border-radius:12px;padding:12px;font-weight:800;color:#0b3d91;font-family:inherit;cursor:pointer;font-size:.82rem}
+.sys{display:flex;justify-content:space-around;background:#0b0f1c;padding:7px 0 9px}
+.sys button{background:none;border:0;color:#fff;font-size:1.15rem;cursor:pointer;width:60px}
+.sys button:disabled{opacity:.25;cursor:default}
+.hint{position:relative;z-index:2;animation:pulse 1.4s infinite;outline:3px solid #ffb21e;outline-offset:2px}
+.dim .hint{z-index:5}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,178,30,.35)}}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.coach,.steps{width:min(340px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.coach .n{font-size:.78rem;color:var(--muted);font-weight:700}
+.coach h2{margin:2px 0 4px;font-size:1.05rem}.coach p{margin:0;font-size:.92rem;line-height:1.45}
+.prog{height:6px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+.prog div{height:100%;background:#1b5cff;transition:width .3s}
+.steps h3{margin:0 0 8px;font-size:.95rem}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.steps li{display:flex;gap:10px;align-items:center;font-size:.88rem;color:var(--muted)}
+.steps li b{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.72rem;flex:none}
+.steps li.done{color:var(--ink)}.steps li.done b{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps li.now{color:var(--ink);font-weight:800}.steps li.now b{border-color:#ffb21e;background:#ffb21e;color:#14213d}
+.warn{width:min(340px,100%);background:#fde8e8;border:1px solid #f2b3b3;color:#5a1a1a;border-radius:14px;padding:10px 14px;font-size:.84rem;line-height:1.45}
+.note{font-size:.72rem;color:var(--muted);max-width:340px;text-align:center;margin:0}
+.hdc{background:linear-gradient(160deg,#0a5aa8,#13a37f);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}.hdc b{font-size:1.5rem;letter-spacing:-1px}.hdc span{font-size:.7rem;line-height:1.2}
+html[data-theme=dark]{--ink:#eef3ff;--muted:#d2ddf4;--line:#52617e;--card:#17233b}
+html[data-theme=dark] .coach,html[data-theme=dark] .steps{color:#eef3ff}
+.guide-panel{width:min(400px,100%);display:flex;flex-direction:column;gap:14px}
+.coach,.steps{width:100%;max-width:400px}
+.warn{width:min(760px,100%);background:#fff1f0;border:2px solid #b42318;color:#7a1712;font-weight:700}
+.note{max-width:400px;text-align:left;padding:0 4px;line-height:1.45}
+@media (min-width:850px){body{display:grid;width:min(100%,900px);grid-template-columns:minmax(320px,340px) minmax(340px,400px);justify-content:center;align-content:start;align-items:start;column-gap:24px;margin:0 auto;padding:10px 4px 18px}h1,.sub,.warn{grid-column:1/-1}.phone{grid-column:1;grid-row:4;width:min(340px,100%);height:620px}.guide-panel{grid-column:2;grid-row:4;width:100%;max-width:400px}.note{max-width:400px}}
+@media (max-width:849px){.guide-panel{align-items:center}}
+html.big-text{font-size:120%}
+html.high-contrast{--ink:#101010;--muted:#252525;--line:#555;--card:#fff}
+html.high-contrast h1,html.high-contrast .sub{color:#111}
+html.high-contrast .coach,html.high-contrast .steps{border:2px solid #111}
+html.high-contrast .warn{background:#fff;color:#700;border-color:#700}
+</style>
+</head>
+<body>
+<h1>Mi Caja Digital 🇵🇦 Citas y ficha digital</h1>
+<p class="sub">Practica cómo sacar una cita médica o descargar tu ficha digital (comprobante de cuotas). Toca lo resaltado en naranja y usa ◀ ● ▶ del celular. Hay dos rutas: elígela en el menú.</p>
+<div class="warn"><b>Importante:</b> si tienes una urgencia médica, ve directo a urgencias o llama al <b>911</b>. Nunca compartas tu contraseña de Mi Caja Digital.</div>
+<div class="phone"><div class="screen" id="screen"></div></div>
+<div class="guide-panel"><div class="coach" aria-live="polite"><div class="n" id="n"></div><h2 id="t"></h2><p id="d"></p><div class="prog"><div id="p"></div></div></div>
+<div class="steps"><h3>Los pasos que vas haciendo</h3><ol id="list"></ol></div>
+<p class="note">Simulación educativa e independiente, sin vínculo oficial con la Caja de Seguro Social (CSS). Los datos de la persona, centros, fechas y números de comprobante son ficticios y no se envía nada. Las pantallas y requisitos pueden diferir del portal real, que cambia con el tiempo: confirma siempre en el sitio oficial de la CSS o en la línea 199.</p></div>
+<script>
+var P=["phone"],I=0,typed=0,F={},T="",tt,route="",who=-1,tc=-1,cen=-1,dia=-1,hr=-1,mes=-1,rb=0,sending=0,cn=0,dl=0,ck=[0,0,0],cl=0,sv=0;
+var V={ced:"8-123-4567",pw:"••••••••",mot:"Control de la presión y dolores de cabeza frecuentes.",tel:"6123-4567"};
+var WHO=[["Yo (asegurado cotizante)","La cita va a mi nombre"],["Un beneficiario","Hijo(a), cónyuge u otro del grupo familiar"]];
+var TC=[["Medicina general","Primer nivel de atención"],["Especialidad","Puede requerir referencia médica"],["Odontología","Revisión y tratamientos"],["Control de crónicos","Hipertensión, diabetes, etc."]];
+var CEN=[["Policlínica Ejemplo Norte","Es la más cercana a tu domicilio"],["Centro de Salud Ejemplo Sur","A 20 minutos"],["Policlínica Ejemplo Este","A 35 minutos"]];
+var DIAS=["Lun 14 dic","Mar 15 dic","Mié 16 dic","Jue 17 dic"];
+var HRS=["7:30 a.m.","9:00 a.m.","11:30 a.m.","1:45 p.m."];
+var MESES=[["Diciembre 2026","Disponible para descargar"],["Noviembre 2026","Disponible para descargar"],["Enero 2027","Aún no está habilitada"]];
+var CITA="CITA-0087231";
+var CM=[["phone"],["google","results"],["home"],["login"],["robot"],["menu"]];
+var RA=[["quien"],["tipoc"],["motivo"],["centro"],["fecha"],["hora"],["tel"],["resumen"],["listo"],["mis"],["salir"]];
+var RB=[["cuotas"],["mes"],["vista"],["desc"],["guard"],["salir"]];
+var CL=["Abrir el navegador","Buscar y entrar a Mi Caja Digital","Tocar “Ingresar”","Escribir cédula y contraseña","Pasar la verificación de seguridad","Elegir el trámite"];
+var RAL=["¿Para quién es la cita?","Elegir el tipo de atención","Contar el motivo de la consulta","Elegir el centro de salud","Elegir la fecha","Elegir la hora","Confirmar tu teléfono","Revisar y confirmar","Guardar tu comprobante","Consultar o cancelar tu cita","Cerrar sesión"];
+var RBL=["Consultar tus cuotas","Elegir el mes de la ficha","Revisar la ficha","Descargar el PDF","Prepararte para tu consulta","Cerrar sesión"];
+function cur(){return P[I]}
+function go(s){P=P.slice(0,I+1);P.push(s);I++;render()}
+function toast(m){T=m;render();clearTimeout(tt);tt=setTimeout(function(){T="";render()},3000)}
+function nx(k){return k.filter(function(x){return !F[x]})[0]}
+function fld(k,l,ph,hk,tall){return '<div class="lbl">'+l+'</div><div class="inp'+(F[k]?' fill':'')+(hk==k?' hint':'')+'" data-act="fill" data-k="'+k+'"'+(tall?' style="min-height:68px"':'')+'>'+(F[k]?V[k]:ph)+'</div>'}
+function btn(l,to,ok,c){return '<button class="btn '+(c||'')+(ok?' hint':' off')+'" data-act="go" data-to="'+to+'" data-ok="'+(ok?1:0)+'">'+l+'</button>'}
+function br(u,inner){return '<div class="bar"><span>🔒</span><div class="url">'+u+'</div><span class="tabs">1</span></div><div class="page">'+inner+'</div>'}
+function opt(l,sm,a,att,sel,h,chk){return '<button class="opt'+(chk?' chk':'')+(sel?' sel':'')+(h?' hint':'')+'" data-act="'+a+'" '+att+'><i></i><div>'+l+(sm?'<small>'+sm+'</small>':'')+'</div></button>'}
+var U="micajadigital.css.gob.pa";
+function hd(){return '<div class="hdc"><b>CSS</b><span>Mi Caja Digital<br>Caja de Seguro Social</span></div>'}
+function pg(x){return br(U,hd()+'<div class="pad">'+x+'</div>')}
+function L(a,arr,sel){return arr.map(function(t,i){var x=[].concat(t);return opt(x[0],x[1]||"",a,'data-i="'+i+'"',sel==i,i==0&&sel<0)}).join("")}
+function row(a,b){return '<div><span>'+a+'</span><b>'+b+'</b></div>'}
+function html(){
+  var s=cur(),h='<div class="status"><span>10:15</span><span>5G ▮▮▮</span></div>',m="Esta opción no se usa en este paso.",k;
+  if(s=="phone")h+='<div class="wall"><div class="apps"><button class="app hint" data-act="go" data-to="google"><i>🌐</i>Navegador</button><button class="app" data-act="toast" data-m="'+m+'"><i>📞</i>Teléfono</button><button class="app" data-act="toast" data-m="'+m+'"><i>📷</i>Cámara</button><button class="app" data-act="toast" data-m="'+m+'"><i>💬</i>Mensajes</button></div></div>';
+  if(s=="google")h+=br("google.com",'<div class="glogo">Google</div><div class="sbox'+(typed?' on':' hint')+'" data-act="typed">'+(typed?'mi caja digital css ficha':'🔍 Buscar o escribir URL')+'</div>'+(typed?'<div style="margin-top:12px"><button class="sug hint" data-act="go" data-to="results">🔍 <b>mi caja digital css ficha</b></button><button class="sug" data-act="toast" data-m="Usa la primera sugerencia.">🔍 mi caja digital <b>teléfono</b></button></div>':''));
+  if(s=="results")h+=br("google.com/search?q=mi+caja+digital",'<button class="res" data-act="toast" data-m="⚠️ Los anuncios y sitios de terceros pueden cobrarte o pedirte tus datos. La ficha digital se descarga gratis en el portal oficial .gob.pa."><small><span class="ad">Anuncio</span>ficha-css-rapida.com</small><b>Ficha digital CSS al instante</b><p>Te la sacamos por un pequeño pago. Envíanos tu cédula…</p></button><button class="res hint" data-act="go" data-to="home"><small>micajadigital.css.gob.pa</small><b>Mi Caja Digital · Caja de Seguro Social</b><p>Citas médicas, ficha digital, cuotas y más. Sitio oficial.</p></button><button class="res" data-act="toast" data-m="No es el sitio oficial: termina en .net, no en .gob.pa."><small>micajadigital-css.net</small><b>Mi Caja Digital acceso rápido</b><p>Ingresa tu clave aquí…</p></button>');
+  if(s=="home")h+=pg('<div class="ban">📢 Con tu cuenta puedes pedir citas, descargar tu ficha digital y revisar tus cuotas.</div><button class="btn org hint" data-act="go" data-to="login" data-ok="1">Ingresar</button><button class="opt" data-act="toast" data-m="Si es tu primera vez, aquí te registras con tu cédula. Aquí practicamos el ingreso."><i></i>Registrarme (primera vez)</button><button class="opt" data-act="toast" data-m="Si olvidaste tu contraseña, usa esta opción para recuperarla."><i></i>Olvidé mi contraseña</button><button class="opt" data-act="toast" data-m="También hay una línea telefónica para citas: el 199."><i></i>Citas por teléfono: 199</button>');
+  if(s=="login"){k=nx(["ced","pw"]);h+=pg('<div class="hdt">Ingresa a tu cuenta</div>'+fld("ced","Cédula","8-000-0000",k)+fld("pw","Contraseña","Tu contraseña",k)+'<div class="ban" style="background:#eef3ff;border-color:#c8d6f5">🔐 Nunca compartas tu contraseña. Nadie de la CSS te la pedirá por mensaje ni por llamada.</div>'+btn("Continuar","robot",!k))}
+  if(s=="robot")h+=pg('<div class="hdt">Verificación de seguridad</div>'+opt("No soy un robot","","rb","",rb,!rb,1)+btn("Continuar","menu",rb));
+  if(s=="menu")h+=pg('<div class="okb">👋 Hola, Ana María</div><div class="hdt">¿Qué quieres hacer?</div>'+opt("📅 Solicitar una cita médica","Medicina general, especialidades…","route",'data-r="a"',0,1)+opt("🧾 Ficha digital y cuotas","Comprobante para atenderte","route",'data-r="b"',0,1)+'<button class="opt" data-act="toast" data-m="'+m+'"><i></i>Historial laboral</button><button class="opt" data-act="toast" data-m="'+m+'"><i></i>Grupo familiar</button><div style="font-size:.74rem;color:#5b6785">Elige una ruta. Luego usa ◀ para probar la otra.</div>');
+  if(s=="quien")h+=pg('<div class="hdt">¿Para quién es la cita?</div>'+L("who",WHO,who)+btn("Continuar","tipoc",who>=0));
+  if(s=="tipoc")h+=pg('<div class="hdt">Tipo de atención</div>'+L("tc",TC,tc)+btn("Continuar","motivo",tc>=0));
+  if(s=="motivo"){k=nx(["mot"]);h+=pg('<div class="hdt">Motivo de la consulta</div>'+fld("mot","Motivo","Cuenta brevemente por qué pides la cita",k,1)+'<div class="ban" style="background:#eef3ff;border-color:#c8d6f5">💡 Sé breve y claro. No es una urgencia: si lo fuera, ve a urgencias.</div>'+btn("Continuar","centro",!k))}
+  if(s=="centro")h+=pg('<div class="hdt">¿Dónde quieres atenderte?</div><div class="map">'+(cen>=0?'<div class="pin">📍</div>':'')+'</div>'+L("cen",CEN,cen)+btn("Continuar","fecha",cen>=0));
+  if(s=="fecha")h+=pg('<div class="hdt">Elige el día</div>'+L("dia",DIAS,dia)+btn("Continuar","hora",dia>=0));
+  if(s=="hora")h+=pg('<div class="hdt">Elige la hora</div><div class="lbl">'+DIAS[dia]+'</div>'+L("hr",HRS,hr)+btn("Continuar","tel",hr>=0));
+  if(s=="tel"){k=nx(["tel"]);h+=pg('<div class="hdt">Teléfono de contacto</div>'+fld("tel","Teléfono","0000-0000",k)+'<div class="ban" style="background:#eef3ff;border-color:#c8d6f5">💡 Sirve para avisarte si hay algún cambio en tu cita.</div>'+btn("Continuar","resumen",!k))}
+  if(s=="resumen")h+=pg('<div class="hdt">Revisa antes de confirmar</div><div class="sum">'+row("Paciente",WHO[who][0])+row("Atención",TC[tc][0])+row("Centro",CEN[cen][0])+row("Fecha y hora",DIAS[dia]+" · "+HRS[hr])+row("Teléfono",V.tel)+'</div>'+(sending?'<button class="btn off">Confirmando… ⏳</button>':'<button class="btn hint" data-act="send">Confirmar cita</button>'));
+  if(s=="listo")h+=pg('<div style="font-size:2.6rem;text-align:center">✅</div><div class="hdt" style="text-align:center">¡Cita confirmada!</div><div class="case">Comprobante de cita<b>'+CITA+'</b><small style="color:#6b7694">(ejemplo)</small></div><div class="sum">'+row("Fecha y hora",DIAS[dia]+" · "+HRS[hr])+row("Lugar",CEN[cen][0])+'</div><div style="font-size:.78rem;line-height:1.5">Llega con tu cédula unos minutos antes.</div>'+(sv?'<div class="okb">✓ Comprobante guardado</div>':'<button class="btn ghost hint" data-act="sv">📥 Guardar comprobante</button>')+btn("Continuar","mis",sv));
+  if(s=="mis")h+=pg('<div class="hdt">Mis citas</div>'+(cn==2?'<div class="okb">✓ Cita cancelada. Puedes pedir otra cuando quieras.</div>':'<div class="sum">'+row("Atención",TC[tc][0])+row("Fecha",DIAS[dia]+" · "+HRS[hr])+row("Lugar",CEN[cen][0])+row("Estado","✅ Confirmada")+'</div><div style="font-size:.76rem;line-height:1.5">Si no podrás ir, cancela para liberar el espacio a otro asegurado. Prueba el botón.</div><button class="btn red" data-act="cn1">Cancelar esta cita</button>')+btn("Continuar","salir",true))+(cn==1?'<div class="dim"><div class="dlg">¿Seguro que quieres cancelar tu cita?<button data-act="cn2">Sí, cancelar</button><button class="hint" data-act="cn0">No, mantener mi cita</button></div></div>':'');
+  if(s=="cuotas")h+=pg('<div class="hdt">Mis cuotas</div><div class="sum">'+row("Octubre 2026","✅ Registrada")+row("Noviembre 2026","✅ Registrada")+row("Diciembre 2026","✅ Registrada")+'</div><div class="ban">🧾 La ficha digital es el comprobante de tus cuotas. Con ella te atienden en el centro de salud.</div>'+btn("Continuar","mes",true));
+  if(s=="mes")h+=pg('<div class="hdt">¿Qué ficha necesitas?</div>'+L("mes",MESES,mes)+btn("Continuar","vista",mes>=0&&mes<2));
+  if(s=="vista")h+=pg('<div class="hdt">Revisa tu ficha</div><div class="sum">'+row("Nombre","Ana María Pérez Gómez")+row("Cédula",V.ced)+row("Mes",MESES[mes][0])+row("Cuotas","✅ Al día")+'</div><div class="thumb">▦</div><div style="font-size:.76rem">Verifica que tu nombre y cédula estén correctos.</div>'+btn("Continuar","desc",true));
+  if(s=="desc")h+=pg('<div class="hdt">Descarga tu ficha</div>'+(dl==2?'<div class="okb">✓ ficha_digital_'+MESES[mes][0].toLowerCase().replace(" ","_")+'.pdf descargada</div>':dl==1?'<button class="btn off">Descargando… ⏳</button>':'<button class="btn org hint" data-act="dl">⬇️ Descargar ficha (PDF)</button>')+btn("Continuar","guard",dl==2));
+  if(s=="guard")h+=pg('<div class="hdt">Antes de ir a tu consulta</div>'+['Tengo el PDF guardado en mi celular','Tengo una copia por si me la piden','Llevo mi cédula'].map(function(t,i){return opt(t,"","ck",'data-i="'+i+'"',ck[i],!ck[i]&&(i==0||ck[i-1]),1)}).join("")+btn("Continuar","salir",ck[0]&&ck[1]&&ck[2]));
+  if(s=="salir")h+=pg('<div class="hdt">Cierra tu sesión</div><div style="font-size:.82rem;line-height:1.5">Hazlo siempre, sobre todo si usaste un equipo que no es tuyo.</div>'+(cl?'<div class="okb">✓ Sesión cerrada. ¡Listo!</div><button class="btn hint" data-act="fin">Finalizar práctica</button>':'<button class="btn org hint" data-act="out">Cerrar sesión</button>'));
+  h+=(T?'<div class="toast">'+T+'</div>':'')+'<div class="sys"><button data-act="n" data-d="b" aria-label="Atrás"'+(I>0?'':' disabled')+'>◀</button><button data-act="n" data-d="h" aria-label="Inicio">●</button><button data-act="n" data-d="f" aria-label="Adelante"'+(I<P.length-1?'':' disabled')+'>▶</button></div>';
+  return h}
+var INFO={
+phone:["Inicio","Abre tu navegador","Toca el ícono del navegador de tu celular."],
+google:["Buscar","Busca “mi caja digital css ficha”","Toca la barra y elige la primera sugerencia."],
+results:["Resultados","Elige el sitio oficial","Debe terminar en .gob.pa. Los anuncios y otros finales no son oficiales y podrían cobrarte."],
+home:["Portal","Toca “Ingresar”","Si es tu primera vez, primero te registras. Si ya tienes cuenta, ingresas."],
+login:["Acceso","Escribe tu cédula y contraseña","Toca cada campo. Tu contraseña es personal."],
+robot:["Seguridad","Verifica que eres tú","Marca la casilla para continuar."],
+menu:["Menú","Elige tu trámite","Cita médica o ficha digital. Puedes probar ambas con ◀."],
+quien:["Cita","¿Para quién es?","Puedes pedirla para ti o para un beneficiario de tu grupo familiar."],
+tipoc:["Cita","Elige el tipo de atención","Medicina general, especialidad, odontología o control de crónicos."],
+motivo:["Cita","Cuenta el motivo","Con una frase corta es suficiente."],
+centro:["Cita","Elige el centro de salud","Escoge el más cercano a tu domicilio."],
+fecha:["Cita","Elige el día","Solo se muestran fechas con cupo disponible."],
+hora:["Cita","Elige la hora","Llega unos minutos antes."],
+tel:["Cita","Confirma tu teléfono","Un número donde puedan ubicarte."],
+resumen:["Cita","Revisa y confirma","Si algo está mal, usa ◀ para corregir."],
+listo:["Cita","Guarda tu comprobante","Descárgalo o anótalo: es tu prueba de la cita."],
+mis:["Cita","Consulta o cancela tu cita","Si no vas a poder asistir, cancélala para liberar el cupo."],
+cuotas:["Ficha","Revisa tus cuotas","La ficha digital es el comprobante de tus cuotas."],
+mes:["Ficha","Elige el mes","Solo puedes descargar las fichas ya habilitadas. Prueba la de enero para ver qué pasa."],
+vista:["Ficha","Revisa tus datos","Que tu nombre y tu cédula estén correctos."],
+desc:["Ficha","Descarga el PDF","Es gratis. Se guarda en tu celular o computadora."],
+guard:["Ficha","Prepárate para tu consulta","Lleva tu ficha y tu cédula."],
+salir:["Final","Cierra tu sesión","Evita que otra persona entre a tu cuenta."]};
+function LST(){return CL.concat(route=="a"?RAL:route=="b"?RBL:[])}
+function render(){
+  document.getElementById("screen").innerHTML=html();
+  var g=CM.concat(route=="b"?RB:RA),c=0,id=cur(),l=LST(),i=INFO[id];
+  for(var q=0;q<g.length;q++)if(g[q].indexOf(id)>-1)c=q;
+  document.getElementById("n").textContent="Paso "+(c+1)+(route?" de "+l.length:" · "+i[0]);
+  document.getElementById("t").textContent=i[1];document.getElementById("d").textContent=i[2];
+  document.getElementById("p").style.width=((c+1)/(route?l.length:6)*100)+"%";
+  document.getElementById("list").innerHTML=l.map(function(x,k){return '<li class="'+(k<c?'done':k==c?'now':'')+'"><b>'+(k<c?'✓':k+1)+'</b>'+x+'</li>'}).join("")}
+document.getElementById("screen").addEventListener("click",function(e){
+  var el=e.target.closest("[data-act]");if(!el||el.disabled)return;var d=el.dataset,a=d.act,i=+d.i;
+  if(a=="n"){if(d.d=="b"&&I>0)I--;else if(d.d=="f"&&I<P.length-1)I++;else if(d.d=="h"){go("phone");return}render();return}
+  if(a=="go"){if(d.ok==="0"){el.classList.add("shake");toast("Completa primero este paso.");return}go(d.to);return}
+  if(a=="toast"){el.classList.add("shake");toast(d.m);return}
+  if(a=="route"){route=d.r;go(route=="a"?"quien":"cuotas");return}
+  if(a=="mes"&&i==2){toast("Esa ficha aún no está habilitada. Elige una de las disponibles.");return}
+  var S={typed:function(){typed=1},fill:function(){F[d.k]=1},rb:function(){rb=rb?0:1},who:function(){who=i},tc:function(){tc=i},cen:function(){cen=i},dia:function(){dia=i},hr:function(){hr=i},mes:function(){mes=i},sv:function(){sv=1},cn1:function(){cn=1},cn2:function(){cn=2},cn0:function(){cn=0},ck:function(){ck[i]=ck[i]?0:1},out:function(){cl=1}};
+  if(S[a]){S[a]();render();return}
+  if(a=="send"){sending=1;render();setTimeout(function(){sending=0;go("listo")},1500);return}
+  if(a=="dl"){dl=1;render();setTimeout(function(){dl=2;render()},1300);return}
+  if(a=="fin"){window.parent.postMessage({type:"abrecaminos-caja-complete",stepCount:LST().length},window.location.origin);P=["phone"];I=0;typed=0;F={};route="";who=tc=cen=dia=hr=mes=-1;rb=sending=cn=dl=cl=sv=0;ck=[0,0,0];render()}});
+window.addEventListener("message",function(event){if(event.origin!==window.location.origin||event.source!==window.parent||event.data?.type!=="abrecaminos-reference-accessibility")return;document.documentElement.dataset.theme=event.data.dark?"dark":"light";document.documentElement.classList.toggle("big-text",!!event.data.large);document.documentElement.classList.toggle("high-contrast",!!event.data.contrast)});
+render();
+</script>
+</body>
+</html>

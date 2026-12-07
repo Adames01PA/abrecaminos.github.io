@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo consultar Mi Farma Digital de la CSS</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef3f6;--ink:#14213d;--muted:#5b6785;--card:#fff;--line:#d9e0f0;--blue:#0b4f9c;--ok:#14a86b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1620;--ink:#eaf0ff;--muted:#9aa8c9;--card:#1a2433;--line:#2a3a52}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{background:transparent}
+body{margin:0;color:var(--ink);font-family:"Nunito","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 12px 28px}
+h1{font-size:1.25rem;margin:0;text-align:center;color:#14213d}
+.sub{margin:0;color:#34445b;font-size:.9rem;text-align:center;max-width:400px}
+.phone{width:min(360px,100%);height:710px;border-radius:40px;background:#0b0f1c;padding:11px;box-shadow:0 18px 40px rgba(10,40,70,.35)}
+.screen{width:100%;height:100%;border-radius:29px;overflow:hidden;background:#f3f7f9;color:#14213d;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;padding:9px 18px 4px;font-size:.7rem;font-weight:700}
+.top{background:linear-gradient(160deg,#0b4f9c,#0a8f6a);color:#fff;padding:6px 18px 18px}
+.top .logo{font-weight:900;font-size:1.1rem}.top .hi{font-size:.78rem;opacity:.9;margin-top:2px}
+.body{flex:1;padding:8px 16px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#fff;border:1px solid #dfe8ee;border-radius:16px;padding:14px 8px;text-align:center;font-weight:700;font-size:.82rem;cursor:pointer;font-family:inherit;color:inherit}
+.tile .ic{font-size:1.5rem;display:block;margin-bottom:4px}
+.search{background:#fff;border:2px solid #0b4f9c;border-radius:14px;padding:11px 14px;font-size:.95rem;color:#8795ad}
+.search.on{color:#14213d;font-weight:800}
+.row{background:#fff;border:1px solid #dfe8ee;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;cursor:pointer;font-family:inherit;color:inherit;text-align:left;width:100%}
+.row small{color:#6b7694;display:block;font-size:.68rem}
+.row.plain{cursor:default}
+.badge{font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:12px;color:#fff;white-space:nowrap;flex:none}
+.g{background:#14a86b}.a{background:#d99a00}.r{background:#d64545}
+.btn{background:#0b4f9c;color:#fff;border:0;border-radius:26px;padding:13px;font-weight:800;font-size:.95rem;font-family:inherit;cursor:pointer;width:100%}
+.nav{display:flex;align-items:center;gap:8px;padding:4px 14px 6px;font-weight:800}
+.nav span{cursor:pointer;font-size:1.3rem;line-height:1}
+.ttl{font-size:.8rem;color:#5b6785;margin:2px 0 0;font-weight:700}
+.okbox{background:#e5f6ee;border:1px solid #b7e4cf;border-radius:14px;padding:10px 12px;font-size:.82rem;font-weight:700}
+.sys{display:flex;justify-content:space-around;background:#0b0f1c;padding:7px 0 9px}
+.sys button{background:none;border:0;color:#fff;font-size:1.15rem;cursor:pointer;width:60px}
+.sys button:disabled{opacity:.25;cursor:default}
+.hint{position:relative;z-index:2;animation:pulse 1.4s infinite;outline:3px solid #ffb21e;outline-offset:2px}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,178,30,.35)}}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.coach,.steps{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.coach .n{font-size:.78rem;color:var(--muted);font-weight:700}
+.coach h2{margin:2px 0 4px;font-size:1.05rem}.coach p{margin:0;font-size:.92rem;line-height:1.45}
+.prog{height:6px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+.prog div{height:100%;background:var(--blue);transition:width .3s}
+.steps h3{margin:0 0 8px;font-size:.95rem}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.steps li{display:flex;gap:10px;align-items:center;font-size:.88rem;color:var(--muted)}
+.steps li b{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.72rem;flex:none}
+.steps li.done{color:var(--ink)}.steps li.done b{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps li.now{color:var(--ink);font-weight:800}.steps li.now b{border-color:#ffb21e;background:#ffb21e;color:#14213d}
+.note{font-size:.72rem;color:var(--muted);max-width:400px;text-align:center;margin:0}
+html[data-theme="dark"] h1,html[data-theme="dark"] .sub{color:#fff}
+html.high-contrast h1,html.high-contrast .sub{color:#fff}
+html.big-text{font-size:120%}
+html.high-contrast{--bg:#000;--ink:#fff;--muted:#fff;--card:#000;--line:#ffea00;--blue:#ffea00;--ok:#ffea00}
+html.high-contrast body{background:#000;color:#fff}
+html.high-contrast .phone{border:3px solid #ffea00}
+html.high-contrast .screen{background:#000;color:#fff}
+html.high-contrast .top,html.high-contrast .sys{background:#000;color:#fff;border-color:#ffea00}
+html.high-contrast .tile,html.high-contrast .row,html.high-contrast .search,html.high-contrast .pad button{background:#000;color:#fff;border:2px solid #ffea00}
+html.high-contrast .badge.g,html.high-contrast .badge.a,html.high-contrast .badge.r{background:#ffea00;color:#000}
+html.high-contrast .btn{background:#ffea00;color:#000}
+html.high-contrast .steps li,html.high-contrast .coach .n{color:#fff}
+html.high-contrast .steps li b{border-color:#ffea00}
+html.high-contrast .steps li.done b{background:#ffea00;border-color:#ffea00;color:#000}
+html.high-contrast .steps li.now b{background:#ffb21e;border-color:#ffb21e;color:#000}
+@media (min-width:850px){
+  body{display:grid;width:min(100%,900px);grid-template-columns:minmax(330px,360px) minmax(340px,400px);justify-content:center;align-content:start;align-items:start;column-gap:24px;margin:0 auto}
+  h1,.sub{grid-column:1/-1}
+  .phone{grid-column:1;grid-row:3;width:min(360px,100%);height:710px}
+  .guide-panel{grid-column:2;grid-row:3;width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px}
+  .coach,.steps{width:100%;max-width:400px}
+  .note{max-width:400px;text-align:left;padding:0 4px}
+}
+@media (max-width:849px){.guide-panel{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}}
+</style>
+</head>
+<body>
+<h1>Cómo consultar Mi Farma Digital</h1>
+<p class="sub">Aprende a saber en qué hospital o policlínica de la CSS hay tu medicamento. Toca lo resaltado en naranja y usa ◀ y ▶ del celular.</p>
+<div class="phone"><div class="screen" id="screen"></div></div>
+<div class="guide-panel">
+<div class="coach" aria-live="polite">
+  <div class="n" id="n"></div><h2 id="t"></h2><p id="d"></p>
+  <div class="prog"><div id="p"></div></div>
+</div>
+<div class="steps"><h3>Los pasos que vas haciendo</h3><ol id="list"></ol></div>
+<p class="note">Simulación educativa inspirada en Mi Farma Digital de la CSS. Los inventarios, las instalaciones y los días de existencia son datos de ejemplo, no reales. Para consultar la disponibilidad verdadera usa la plataforma oficial de la CSS.</p>
+</div>
+
+<script>
+var P=["home"],I=0,med=-1,prov="",fac=-1;
+var MED=[["Metformina 850 mg","Tabletas"],["Losartán 50 mg","Tabletas"],["Atorvastatina 20 mg","Tabletas"],["Omeprazol 20 mg","Cápsulas"],["Amlodipino 5 mg","Tabletas"]];
+var FAC={"Panamá":["Complejo Hospitalario Dr. Arnulfo Arias Madrid","Hospital Dr. Susana Jones Cigarruista","Policlínica Dr. Manuel María Valdés","Policlínica Dr. Carlos N. Brin"],
+"Colón":["Hospital Manuel Amador Guerrero","Policlínica Dr. Hugo Spadafora"],
+"Chiriquí":["Hospital Dr. Rafael Hernández","Policlínica de David"]};
+var LBL={home:"Abrir Mi Farma Digital",search:"Buscar tu medicamento",med:"Confirmar que está cubierto",prov:"Elegir la provincia",results:"Comparar instalaciones",detail:"Ver cómo retirarlo"};
+var FL=["home","search","med","prov","results","detail"];
+function cur(){return P[I]}
+function days(f){var pi=Object.keys(FAC).indexOf(prov);return (med*7+f*5+pi*3+2)%12}
+function st(d){return d==0?["Agotado","r"]:d<4?["Poco inventario","a"]:["Disponible","g"]}
+function go(s){P=P.slice(0,I+1);P.push(s);I++;render()}
+function nav(t){return '<div class="nav"><span data-n="b">‹</span><b>'+t+'</b></div>'}
+function html(){
+  var s=cur(),h='<div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>';
+  if(s=="home")h+='<div class="top"><div class="logo">Mi Farma Digital</div><div class="hi">Caja de Seguro Social · Panamá</div></div><div class="body"><div class="search">🔍 Buscar medicamento</div><div class="grid"><button class="tile hint" data-go="search"><span class="ic">💊</span>Buscar medicamento</button><button class="tile" data-x><span class="ic">📋</span>Lista oficial</button><button class="tile" data-x><span class="ic">📍</span>Farmacias</button><button class="tile" data-x><span class="ic">❓</span>Ayuda</button></div><div class="okbox">93% de disponibilidad nacional<br><small style="font-weight:400">Sin registro, las 24 horas</small></div></div>';
+  if(s=="search"){h+=nav("Buscar medicamento")+'<div class="body"><div class="search'+(med>=0?' on':'')+'">🔍 '+(med>=0?MED[med][0]:"Escribe el nombre")+'</div><div class="ttl">Búsquedas frecuentes</div>';
+    MED.forEach(function(m,i){h+='<button class="row'+(i==0?' hint':'')+'" data-med="'+i+'"><div>'+m[0]+'<small>'+m[1]+'</small></div><span>›</span></button>'});h+='</div>'}
+  if(s=="med")h+=nav("Medicamento")+'<div class="body"><div class="row plain"><div><b style="font-size:1rem">'+MED[med][0]+'</b><small>'+MED[med][1]+'</small></div></div><div class="okbox">✓ Está en la lista oficial de la CSS<br><small style="font-weight:400">Cubierto para asegurados con receta</small></div><div class="row plain"><div>Disponibilidad nacional<small>Se actualiza durante el día</small></div><span class="badge g">Disponible</span></div><div style="flex:1"></div><button class="btn hint" data-go="prov">Ver dónde hay</button></div>';
+  if(s=="prov"){h+=nav("¿En qué provincia?")+'<div class="body"><div class="ttl">'+MED[med][0]+'</div>';Object.keys(FAC).forEach(function(p,i){h+='<button class="row'+(i==0?' hint':'')+'" data-prov="'+p+'"><div>'+p+'<small>'+FAC[p].length+' instalaciones</small></div><span>›</span></button>'});h+='</div>'}
+  if(s=="results"){var L=FAC[prov].map(function(n,i){return [n,i,days(i)]}).sort(function(a,b){return b[2]-a[2]});
+    h+=nav(prov)+'<div class="body"><div class="ttl">'+MED[med][0]+' · hospitales y policlínicas</div>';
+    L.forEach(function(x,k){var t=st(x[2]);h+='<button class="row'+(k==0?' hint':'')+'" data-fac="'+x[1]+'"><div>'+x[0]+'<small>'+(x[2]?'Para ~'+x[2]+' días':'Sin existencia hoy')+'</small></div><span class="badge '+t[1]+'">'+t[0]+'</span></button>'});h+='</div>'}
+  if(s=="detail"){var d=days(fac),t=st(d);h+=nav("Detalle")+'<div class="body"><div class="row plain"><div><b>'+FAC[prov][fac]+'</b><small>'+prov+'</small></div></div><div class="row plain"><div>'+MED[med][0]+'<small>'+(d?'Inventario estimado: ~'+d+' días':'Prueba con otra instalación')+'</small></div><span class="badge '+t[1]+'">'+t[0]+'</span></div><div class="ttl">Para retirarlo lleva</div><div class="row plain">🪪 Tu cédula</div><div class="row plain">📄 Tu receta, física o digital</div><div class="row plain">🕐 Ve en horario de farmacia</div><div style="flex:1"></div><button class="btn hint" data-fin>Finalizar práctica</button></div>';}
+  h+='<div class="sys"><button data-n="b" aria-label="Atrás"'+(I>0?'':' disabled')+'>◀</button><button data-n="h" aria-label="Inicio">●</button><button data-n="f" aria-label="Adelante"'+(I<P.length-1?'':' disabled')+'>▶</button></div>';
+  return h}
+function info(){return {
+home:["Inicio","Toca “Buscar medicamento”","Mi Farma Digital funciona desde el celular, sin registrarte y a cualquier hora."],
+search:["Búsqueda","Elige tu medicamento","Escribe el nombre del medicamento en la barra. Aquí toca uno de la lista de ejemplo."],
+med:["Cobertura","Confirma que está en la lista oficial","Primero verás si la CSS cubre el medicamento. Luego toca “Ver dónde hay”."],
+prov:["Provincia","Elige tu provincia","Selecciona dónde te queda mejor para retirarlo."],
+results:["Resultados","Compara las instalaciones","Cada hospital o policlínica muestra si hay, hay poco o está agotado. Toca la que más te convenga."],
+detail:["Retiro","Revisa cómo retirarlo","Lleva tu cédula y tu receta. Si está agotado, usa ◀ para probar otra instalación."]}[cur()]}
+function render(){
+  document.getElementById("screen").innerHTML=html();
+  var c=FL.indexOf(cur()),i=info();
+  document.getElementById("n").textContent="Paso "+(c+1)+" de "+FL.length+" · "+i[0];
+  document.getElementById("t").textContent=i[1];document.getElementById("d").textContent=i[2];
+  document.getElementById("p").style.width=((c+1)/FL.length*100)+"%";
+  document.getElementById("list").innerHTML=FL.map(function(s,k){return '<li class="'+(k<c?'done':k==c?'now':'')+'"><b>'+(k<c?'✓':k+1)+'</b>'+LBL[s]+'</li>'}).join("")}
+document.getElementById("screen").addEventListener("click",function(e){
+  var el=e.target.closest("[data-go],[data-med],[data-prov],[data-fac],[data-n],[data-x],[data-fin]");if(!el||el.disabled)return;var d=el.dataset;
+  if(d.n){if(d.n=="b"&&I>0)I--;else if(d.n=="f"&&I<P.length-1)I++;else if(d.n=="h"){go("home");return}render();return}
+  if(d.fin!==undefined){if(window.parent!==window)window.parent.postMessage({type:"abrecaminos-farma-complete"},window.location.origin);P=["home"];I=0;med=-1;prov="";fac=-1;render();return}
+  if(d.med){med=+d.med;go("med");return}
+  if(d.prov){prov=d.prov;go("results");return}
+  if(d.fac){fac=+d.fac;go("detail");return}
+  if(d.go){go(d.go);return}
+  el.classList.add("shake");setTimeout(function(){el.classList.remove("shake")},300)});
+window.addEventListener("message",function(event){
+  if(event.origin!==window.location.origin||event.source!==window.parent||event.data?.type!=="abrecaminos-reference-accessibility")return;
+  document.documentElement.dataset.theme=event.data.dark?"dark":"light";
+  document.documentElement.classList.toggle("big-text",!!event.data.large);
+  document.documentElement.classList.toggle("high-contrast",!!event.data.contrast);
+});
+render();
+</script>
+</body>
+</html>

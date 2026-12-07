@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo sacar el récord policivo desde el celular</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef1f7;--ink:#14213d;--muted:#5b6785;--card:#fff;--line:#d9e0f0;--blue:#0a2a5e;--ok:#14a86b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--ink:#eaf0ff;--muted:#9aa8c9;--card:#1a2238;--line:#2a3555}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{background:transparent}
+body{margin:0;color:var(--ink);font-family:"Nunito","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 12px 28px}
+h1{font-size:1.25rem;margin:0;text-align:center;color:#14213d}
+.sub{margin:0;color:#34445b;font-size:.9rem;text-align:center;max-width:400px}
+.phone{width:min(360px,100%);height:710px;border-radius:40px;background:#0b0f1c;padding:11px;box-shadow:0 18px 40px rgba(10,30,70,.35)}
+.screen{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:#fff;color:#14213d;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;padding:9px 18px 4px;font-size:.7rem;font-weight:700;background:inherit}
+.bar{display:flex;align-items:center;gap:8px;margin:2px 10px 6px;background:#eef1f6;border-radius:20px;padding:7px 12px;font-size:.78rem}
+.url{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:700}
+.tabs{border:2px solid #555;border-radius:5px;font-size:.6rem;padding:0 4px;font-weight:800}
+.page{flex:1;overflow-y:auto;padding:0 0 10px;display:flex;flex-direction:column}
+.pad{padding:8px 16px;display:flex;flex-direction:column;gap:9px}
+.wall{flex:1;background:linear-gradient(170deg,#3d6bff,#7b3fe4 60%,#ff7a59);display:flex;flex-direction:column;justify-content:flex-end;padding:22px 18px 16px;gap:18px;color:#fff}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px;text-align:center;font-size:.62rem}
+.app{background:none;border:0;color:#fff;font-family:inherit;font-size:.62rem;cursor:pointer}
+.app i{display:flex;width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.9);align-items:center;justify-content:center;font-style:normal;font-size:1.6rem;margin:0 auto 4px}
+.glogo{text-align:center;font-size:2.2rem;font-weight:800;letter-spacing:-1px;margin:26px 0 14px;color:#4285f4}
+.sbox{border:1px solid #ccd3e0;border-radius:26px;padding:12px 16px;font-size:.9rem;color:#8795ad;background:#fff;cursor:pointer}
+.sbox.on{color:#14213d;font-weight:600}
+.sug{padding:11px 16px;border-bottom:1px solid #eef1f6;font-size:.88rem;cursor:pointer;background:#fff;border-left:0;border-right:0;border-top:0;font-family:inherit;text-align:left;width:100%;color:inherit}
+.res{padding:8px 16px;cursor:pointer;background:#fff;border:0;border-bottom:1px solid #eef1f6;text-align:left;font-family:inherit;color:inherit;width:100%}
+.res small{color:#5a6a85;display:block;font-size:.68rem}.res b{color:#1a0dab;font-size:.9rem;display:block;margin:1px 0}.res p{margin:2px 0 0;font-size:.74rem;color:#4a5568}
+.ad{font-size:.62rem;font-weight:800;border:1px solid #333;border-radius:4px;padding:0 3px;margin-right:5px}
+.pn{background:#0a2a5e;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:.85rem}
+.pn em{color:#f2c230;font-style:normal;display:block;font-size:.62rem;letter-spacing:1px}
+.hero{background:linear-gradient(160deg,#0a2a5e,#1c4a96);color:#fff;padding:18px 16px;font-size:.9rem}
+.hero b{display:block;font-size:1.1rem;margin-bottom:4px}
+.lbl{font-size:.74rem;font-weight:800;margin-bottom:-4px}
+.inp{border:1.5px solid #c8d1e3;border-radius:10px;padding:11px 12px;font-size:.88rem;color:#8795ad;cursor:pointer;min-height:42px}
+.inp.fill{color:#14213d;font-weight:700;border-color:#0a2a5e}
+.btn{background:#0a2a5e;color:#fff;border:0;border-radius:10px;padding:13px;font-weight:800;font-size:.9rem;font-family:inherit;cursor:pointer;width:100%}
+.btn.gold{background:#f2c230;color:#0a2a5e}
+.btn.off{background:#b9c4e0}
+.link{display:block;padding:11px 14px;border:1px solid #dde4f0;border-radius:10px;font-size:.84rem;font-weight:700;background:#fff;cursor:pointer;text-align:left;font-family:inherit;color:inherit;width:100%}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid #c8d1e3;border-radius:10px;padding:10px 12px;font-size:.85rem;cursor:pointer;background:#fff;font-family:inherit;color:inherit;width:100%;text-align:left}
+.opt i{width:16px;height:16px;border-radius:50%;border:2px solid #8795ad;flex:none}
+.opt.sel{border-color:#0a2a5e;background:#eef3ff;font-weight:700}.opt.sel i{background:#0a2a5e;border-color:#0a2a5e}
+.chk i{border-radius:4px}
+.mh{background:#fff;border-bottom:1px solid #e3e8f1;padding:8px 16px;font-weight:800;display:flex;justify-content:space-between}
+.mrow{padding:11px 16px;border-bottom:1px solid #eef1f6;font-size:.8rem;cursor:pointer;background:#fff;border-left:0;border-right:0;border-top:0;font-family:inherit;text-align:left;width:100%;color:inherit}
+.mrow small{display:block;color:#6b7694}
+.okb{background:#e5f6ee;border:1px solid #b7e4cf;border-radius:10px;padding:9px 12px;font-size:.8rem;font-weight:700}
+.cert{border:2px solid #0a2a5e;border-radius:6px;padding:12px;background:#fff;font-size:.72rem;display:flex;flex-direction:column;gap:5px;text-align:center}
+.cert h4{margin:0;color:#0a2a5e;font-size:.8rem}.cert .big{font-size:.95rem;font-weight:800;margin:4px 0}
+.cert .qr{font-size:2.4rem;line-height:1}
+.toast{position:absolute;left:14px;right:14px;bottom:56px;background:#14213d;color:#fff;border-radius:12px;padding:10px 12px;font-size:.76rem;z-index:5}
+.sys{display:flex;justify-content:space-around;background:#0b0f1c;padding:7px 0 9px}
+.sys button{background:none;border:0;color:#fff;font-size:1.15rem;cursor:pointer;width:60px}
+.sys button:disabled{opacity:.25;cursor:default}
+.hint{position:relative;z-index:2;animation:pulse 1.4s infinite;outline:3px solid #ffb21e;outline-offset:2px}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,178,30,.35)}}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.coach,.steps{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.coach .n{font-size:.78rem;color:var(--muted);font-weight:700}
+.coach h2{margin:2px 0 4px;font-size:1.05rem}.coach p{margin:0;font-size:.92rem;line-height:1.45}
+.prog{height:6px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+.prog div{height:100%;background:#1b5cff;transition:width .3s}
+.steps h3{margin:0 0 8px;font-size:.95rem}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.steps li{display:flex;gap:10px;align-items:center;font-size:.88rem;color:var(--muted)}
+.steps li b{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.72rem;flex:none}
+.steps li.done{color:var(--ink)}.steps li.done b{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps li.now{color:var(--ink);font-weight:800}.steps li.now b{border-color:#ffb21e;background:#ffb21e;color:#14213d}
+.note{font-size:.72rem;color:var(--muted);max-width:400px;text-align:center;margin:0}
+html[data-theme="dark"] h1,html[data-theme="dark"] .sub{color:#fff}
+html.high-contrast h1,html.high-contrast .sub{color:#fff}
+html.big-text{font-size:120%}
+html.high-contrast{--bg:#000;--ink:#fff;--muted:#fff;--card:#000;--line:#ffea00;--blue:#ffea00;--ok:#ffea00}
+html.high-contrast body{background:#000;color:#fff}
+html.high-contrast .phone{border:3px solid #ffea00}
+html.high-contrast .screen{background:#000;color:#fff}
+html.high-contrast .bar,html.high-contrast .pn,html.high-contrast .hero,html.high-contrast .sys{background:#000;color:#fff;border-color:#ffea00}
+html.high-contrast .wall{background:#000;color:#fff;border:2px solid #ffea00}
+html.high-contrast .app i,html.high-contrast .sbox,html.high-contrast .sug,html.high-contrast .res,html.high-contrast .inp,html.high-contrast .link,html.high-contrast .opt,html.high-contrast .mrow,html.high-contrast .cert{background:#000;color:#fff;border:2px solid #ffea00}
+html.high-contrast .res b,html.high-contrast .cert h4{color:#ffea00}
+html.high-contrast .btn,html.high-contrast .btn.gold,html.high-contrast .btn.off{background:#ffea00;color:#000}
+html.high-contrast .steps li,html.high-contrast .coach .n{color:#fff}
+html.high-contrast .steps li b{border-color:#ffea00}
+html.high-contrast .steps li.done b{background:#ffea00;color:#000}
+html.high-contrast .steps li.now b{background:#ffb21e;color:#000}
+@media (min-width:850px){
+  body{display:grid;width:min(100%,900px);grid-template-columns:minmax(330px,360px) minmax(340px,400px);justify-content:center;align-content:start;align-items:start;column-gap:24px;margin:0 auto}
+  h1,.sub{grid-column:1/-1}
+  .phone{grid-column:1;grid-row:3;width:min(360px,100%);height:710px}
+  .guide-panel{grid-column:2;grid-row:3;width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px}
+  .coach,.steps{width:100%;max-width:400px}
+  .note{max-width:400px;text-align:left;padding:0 4px}
+}
+@media (max-width:849px){.guide-panel{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}}
+</style>
+</head>
+<body>
+<h1>Récord policivo desde el celular 🇵🇦</h1>
+<p class="sub">Practica el trámite completo, desde buscar en el navegador hasta descargar el certificado. Toca lo resaltado en naranja y usa ◀ ● ▶ del celular.</p>
+<div class="phone"><div class="screen" id="screen"></div></div>
+<div class="guide-panel"><div class="coach" aria-live="polite"><div class="n" id="n"></div><h2 id="t"></h2><p id="d"></p><div class="prog"><div id="p"></div></div></div>
+<div class="steps"><h3>Los pasos que vas haciendo</h3><ol id="list"></ol></div>
+<p class="note">Simulación educativa con diseño inspirado en los sitios reales. Los datos de la persona son ficticios y no se envía nada. Las pantallas pueden diferir del portal oficial, que cambia con el tiempo: confirma siempre en el sitio de la Policía Nacional (policia.gob.pa) y no pagues a terceros por este trámite.</p>
+</div>
+
+<script>
+var P=["phone"],I=0,typed=false,F={},Q=[-1,-1],R={t:0,m:-1,c:0},dl=false,T="",tt;
+var V={ced:"8-123-4567",nom:"Ana María Pérez Gómez",fec:"14/03/1995",mail:"ana.perez@example.com",pass:"••••••••",lced:"8-123-4567",lpass:"••••••••"};
+var QS=[["¿Cuál es el nombre de tu padre?",["Carlos Pérez","Luis Pérez","José Pérez"]],["¿En qué provincia naciste?",["Panamá","Chiriquí","Colón"]]];
+var STEP=["Abrir el navegador y buscar","Elegir el sitio oficial","Entrar a “Solicita tu récord policivo”","Registrar tus datos","Responder el cuestionario","Poner tu correo y contraseña","Confirmar en tu correo","Iniciar sesión","Solicitar el certificado","Descargar tu récord"];
+var S2I={phone:0,google:0,results:1,site:2,reg:3,quiz:4,email:5,inbox:6,mail:6,login:7,request:8,done:9};
+function cur(){return P[I]}
+function go(s){P=P.slice(0,I+1);P.push(s);I++;render()}
+function toast(m){T=m;render();clearTimeout(tt);tt=setTimeout(function(){T="";render()},2800)}
+function nx(k){return k.filter(function(x){return !F[x]})[0]}
+function fld(k,l,ph,hk){return '<div class="lbl">'+l+'</div><div class="inp'+(F[k]?' fill':'')+(hk==k?' hint':'')+'" data-act="fill" data-k="'+k+'">'+(F[k]?V[k]:ph)+'</div>'}
+function btn(l,to,ok,cls){return '<button class="btn '+(cls||'')+(ok?' hint':' off')+'" data-act="go" data-to="'+to+'" data-ok="'+(ok?1:0)+'">'+l+'</button>'}
+function br(u,inner){return '<div class="bar"><span>🔒</span><div class="url">'+u+'</div><span class="tabs">1</span></div><div class="page">'+inner+'</div>'}
+function pn(){return '<div class="pn"><span style="font-size:1.4rem">🛡️</span><div>POLICÍA NACIONAL<em>REPÚBLICA DE PANAMÁ</em></div></div>'}
+function html(){
+  var s=cur(),h='<div class="status"><span>10:15</span><span>5G ▮▮▮</span></div>';
+  if(s=="phone")h+='<div class="wall"><div class="apps"><button class="app hint" data-act="go" data-to="google"><i>🌐</i>Chrome</button><button class="app" data-act="toast" data-m="Esta app no se usa en este paso."><i>✉️</i>Correo</button><button class="app" data-act="toast" data-m="Esta app no se usa en este paso."><i>📷</i>Cámara</button><button class="app" data-act="toast" data-m="Esta app no se usa en este paso."><i>💬</i>Mensajes</button></div></div>';
+  if(s=="google")h+=br("google.com",'<div class="glogo">Google</div><div class="pad"><div class="sbox'+(typed?' on':' hint')+'" data-act="typed">'+(typed?'récord policivo panamá':'🔍 Buscar o escribir URL')+'</div></div>'+(typed?'<button class="sug hint" data-act="go" data-to="results">🔍 <b>récord policivo panamá</b></button><button class="sug" data-act="toast" data-m="Usa la primera sugerencia.">🔍 récord policivo panamá <b>precio</b></button><button class="sug" data-act="toast" data-m="Usa la primera sugerencia.">🔍 récord policivo panamá <b>en línea</b></button>':''));
+  if(s=="results")h+=br("google.com/search?q=récord+policivo+panamá",'<button class="res" data-act="toast" data-m="⚠️ Los anuncios y sitios de terceros pueden cobrar de más o pedir datos extra. Usa el sitio oficial .gob.pa."><small><span class="ad">Anuncio</span>tramitesrapidos-pty.com</small><b>Récord policivo YA – Te lo gestionamos</b><p>Evita filas. Servicio con costo. Envíanos tu cédula…</p></button><button class="res hint" data-act="go" data-to="site"><small>policia.gob.pa</small><b>Policía Nacional de Panamá – Récord policivo</b><p>Solicita tu Certificado de Antecedentes Personales en línea. Sitio oficial del Gobierno de Panamá.</p></button><button class="res" data-act="toast" data-m="Es un blog informativo, no el sitio donde se hace el trámite."><small>blog-tramites.example</small><b>Guía: cómo sacar el récord policivo 2026</b><p>Pasos, costos y requisitos explicados…</p></button>');
+  if(s=="site")h+=br("policia.gob.pa",pn()+'<div class="hero"><b>Certificado de Antecedentes Personales</b>Conocido como récord policivo. Vigencia de 30 días.</div><div class="pad"><button class="btn gold hint" data-act="go" data-to="reg">Solicita tu récord policivo AQUÍ</button><button class="link" data-act="toast" data-m="No necesitas esto para el trámite.">📰 Noticias</button><button class="link" data-act="toast" data-m="No necesitas esto para el trámite.">📞 Denuncias y contacto</button></div>');
+  if(s=="reg"){var k=nx(["ced","nom","fec"]);h+=br("policia.gob.pa/registro",pn()+'<div class="pad"><b style="font-size:1rem">Regístrate</b>'+fld("ced","Cédula","8-000-0000",k)+fld("nom","Nombre completo","Como aparece en tu cédula",k)+fld("fec","Fecha de nacimiento","DD/MM/AAAA",k)+btn("Verificar y continuar","quiz",!k)+'</div>')}
+  if(s=="quiz"){var q0=Q[0]<0?0:-1,q1=Q[0]>=0&&Q[1]<0?0:-1;var qh="";QS.forEach(function(q,i){qh+='<div class="lbl" style="margin-top:4px">'+q[0]+'</div>';q[1].forEach(function(o,j){qh+='<button class="opt'+(Q[i]==j?' sel':'')+((i==0&&Q[0]<0&&j==0)||(i==1&&Q[0]>=0&&Q[1]<0&&j==0)?' hint':'')+'" data-act="pick" data-q="'+i+'" data-i="'+j+'"><i></i>'+o+'</button>'})});
+    h+=br("policia.gob.pa/seguridad",pn()+'<div class="pad"><b style="font-size:1rem">Cuestionario de seguridad</b>'+qh+btn("Continuar","email",Q[0]>=0&&Q[1]>=0)+'</div>')}
+  if(s=="email"){var k2=nx(["mail","pass"]);h+=br("policia.gob.pa/cuenta",pn()+'<div class="pad"><b style="font-size:1rem">Tu correo y contraseña</b>'+fld("mail","Correo electrónico","tucorreo@ejemplo.com",k2)+fld("pass","Crea una contraseña","Mínimo 8 caracteres",k2)+'<div style="font-size:.74rem;color:#5a6a85">Te enviaremos un mensaje para confirmar tu correo.</div>'+btn("Crear cuenta","inbox",!k2)+'</div>')}
+  if(s=="inbox")h+='<div class="mh"><span>✉️ Recibidos</span><span>🔍</span></div><button class="mrow hint" data-act="go" data-to="mail"><b>Policía Nacional de Panamá</b><small>Confirma tu correo para activar tu cuenta</small><small>Ahora</small></button><button class="mrow" data-act="toast" data-m="Ese correo no tiene que ver con el trámite."><b>Banco Nacional</b><small>Tu estado de cuenta está listo</small></button><button class="mrow" data-act="toast" data-m="Ese correo no tiene que ver con el trámite."><b>Boletín semanal</b><small>Ofertas de la semana</small></button>';
+  if(s=="mail")h+='<div class="mh"><span data-act="n" data-d="b" style="cursor:pointer">‹ Correo</span></div><div class="pad"><b style="font-size:1rem">Confirma tu correo</b><div style="font-size:.84rem;line-height:1.5">Hola Ana María,<br>para activar tu cuenta en el portal de la Policía Nacional, confirma tu correo.</div><button class="btn gold hint" data-act="go" data-to="login">Confirmar mi correo</button><div style="font-size:.72rem;color:#5a6a85">Si no creaste esta cuenta, ignora este mensaje.</div></div>';
+  if(s=="login"){var k3=nx(["lced","lpass"]);h+=br("policia.gob.pa/acceso",pn()+'<div class="pad"><div class="okb">✓ Correo confirmado. Ya puedes iniciar sesión.</div>'+fld("lced","Cédula","8-000-0000",k3)+fld("lpass","Contraseña","Tu contraseña",k3)+btn("Iniciar sesión","request",!k3)+'</div>')}
+  if(s=="request"){var ok=R.t&&R.m>=0&&R.c;h+=br("policia.gob.pa/solicitud",pn()+'<div class="pad"><b style="font-size:1rem">Nueva solicitud</b><div class="lbl">Tipo de documento</div><button class="opt'+(R.t?' sel':' hint')+'" data-act="req" data-k="t"><i></i>Certificado de Antecedentes Personales</button><div class="lbl">Motivo</div>'+["Trámite laboral","Trámite migratorio","Otro"].map(function(x,j){return '<button class="opt'+(R.m==j?' sel':'')+(R.t&&R.m<0&&j==0?' hint':'')+'" data-act="req" data-k="m" data-v="'+j+'"><i></i>'+x+'</button>'}).join("")+'<button class="opt chk'+(R.c?' sel':'')+(R.t&&R.m>=0&&!R.c?' hint':'')+'" data-act="req" data-k="c"><i></i>Declaro que mis datos son verdaderos</button>'+btn("Solicitar certificado","done",ok)+'</div>')}
+  if(s=="done")h+=br("policia.gob.pa/certificado",pn()+'<div class="pad"><div class="okb">✓ Solicitud aprobada · Certificado listo</div><div class="cert"><h4>POLICÍA NACIONAL · DIRECCIÓN DE INVESTIGACIÓN JUDICIAL</h4>CERTIFICADO DE ANTECEDENTES PERSONALES<div class="big">Ana María Pérez Gómez</div>Cédula 8-123-4567<div style="font-weight:800;color:#14a86b">No registra antecedentes (ejemplo)</div>Emitido: 7 dic 2026 · Vigencia: 30 días<br>Vence: 6 ene 2027<div class="qr">▦</div></div>'+(dl?'<div class="okb">✓ Descargado en tu carpeta de Descargas</div><button class="btn hint" data-act="fin">Finalizar práctica</button>':'<button class="btn gold hint" data-act="dl">⬇ Descargar PDF</button>')+'</div>');
+  h+=(T?'<div class="toast">'+T+'</div>':'')+'<div class="sys"><button data-act="n" data-d="b" aria-label="Atrás"'+(I>0?'':' disabled')+'>◀</button><button data-act="n" data-d="h" aria-label="Inicio">●</button><button data-act="n" data-d="f" aria-label="Adelante"'+(I<P.length-1?'':' disabled')+'>▶</button></div>';
+  return h}
+var INFO={
+phone:["Pantalla de inicio","Abre tu navegador","Busca el ícono del navegador (Chrome, Safari u otro) y tócalo."],
+google:["Buscar","Escribe “récord policivo panamá”","Toca la barra de búsqueda y elige la primera sugerencia."],
+results:["Resultados","Elige el sitio oficial","Fíjate en el que termina en .gob.pa. Los anuncios y blogs no son el trámite y algunos cobran de más."],
+site:["Sitio oficial","Toca “Solicita tu récord policivo AQUÍ”","Estás en la Policía Nacional. El candado y el .gob.pa indican que es el sitio oficial."],
+reg:["Registro","Escribe tus datos","Toca cada campo para llenarlo: cédula, nombre completo y fecha de nacimiento, como aparecen en tu cédula."],
+quiz:["Seguridad","Responde el cuestionario","Es para comprobar que eres tú. Elige las respuestas que corresponden a tus datos."],
+email:["Cuenta","Pon un correo válido y una contraseña","Usa un correo al que tengas acceso: ahí llegará el mensaje de confirmación."],
+inbox:["Tu correo","Abre el mensaje de la Policía Nacional","Sal del navegador y abre tu correo. Si no llega, revisa la carpeta de spam."],
+mail:["Confirmación","Toca “Confirmar mi correo”","Esto activa tu cuenta y te regresa al portal."],
+login:["Acceso","Inicia sesión","Escribe tu cédula y tu contraseña para entrar a tu cuenta."],
+request:["Solicitud","Pide tu certificado","Elige el tipo de documento, el motivo y acepta la declaración. Luego toca “Solicitar certificado”."],
+done:["Descarga","Descarga y guarda tu récord","El certificado dura 30 días desde que se emite. Guarda el PDF y no lo compartas por sitios no confiables."]};
+function render(){
+  document.getElementById("screen").innerHTML=html();
+  var c=S2I[cur()],i=INFO[cur()];
+  document.getElementById("n").textContent="Paso "+(c+1)+" de "+STEP.length+" · "+i[0];
+  document.getElementById("t").textContent=i[1];document.getElementById("d").textContent=i[2];
+  document.getElementById("p").style.width=((c+1)/STEP.length*100)+"%";
+  document.getElementById("list").innerHTML=STEP.map(function(l,k){return '<li class="'+(k<c?'done':k==c?'now':'')+'"><b>'+(k<c?'✓':k+1)+'</b>'+l+'</li>'}).join("")}
+document.getElementById("screen").addEventListener("click",function(e){
+  var el=e.target.closest("[data-act]");if(!el||el.disabled)return;var d=el.dataset,a=d.act;
+  if(a=="n"){if(d.d=="b"&&I>0)I--;else if(d.d=="f"&&I<P.length-1)I++;else if(d.d=="h"){go("phone");return}render();return}
+  if(a=="go"){if(d.ok==="0"){el.classList.add("shake");toast("Completa primero todos los campos.");return}go(d.to);return}
+  if(a=="fill"){F[d.k]=1;render();return}
+  if(a=="typed"){typed=true;render();return}
+  if(a=="pick"){Q[+d.q]=+d.i;render();return}
+  if(a=="req"){if(d.k=="m")R.m=+d.v;else R[d.k]=1;render();return}
+  if(a=="dl"){dl=true;render();return}
+  if(a=="fin"){if(window.parent!==window)window.parent.postMessage({type:"abrecaminos-record-complete"},window.location.origin);P=["phone"];I=0;typed=false;F={};Q=[-1,-1];R={t:0,m:-1,c:0};dl=false;render();return}
+  if(a=="toast"){el.classList.add("shake");toast(d.m)}});window.addEventListener("message",function(event){
+  if(event.origin!==window.location.origin||event.source!==window.parent||event.data?.type!=="abrecaminos-reference-accessibility")return;
+  document.documentElement.dataset.theme=event.data.dark?"dark":"light";
+  document.documentElement.classList.toggle("big-text",!!event.data.large);
+  document.documentElement.classList.toggle("high-contrast",!!event.data.contrast);
+});
+render();
+</script>
+</body>
+</html>

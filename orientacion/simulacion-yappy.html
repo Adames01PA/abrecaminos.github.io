@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo pagar con Yappy: paso a paso</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef2fb;--ink:#14213d;--muted:#5b6785;--card:#fff;--line:#d9e0f0;--blue:#1b5cff;--ok:#14a86b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--ink:#eaf0ff;--muted:#9aa8c9;--card:#1a2238;--line:#2a3555}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{background:transparent}
+body{margin:0;color:var(--ink);font-family:"Nunito","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 12px 28px}
+h1{font-size:1.25rem;margin:0;text-align:center;color:#14213d}
+.sub{margin:0;color:#34445b;font-size:.9rem;text-align:center}
+.phone{width:min(390px,100%);height:760px;border-radius:42px;background:#0b0f1c;padding:12px;box-shadow:0 18px 40px rgba(10,30,90,.35)}
+.screen{width:100%;height:100%;border-radius:29px;overflow:hidden;background:#f5f7fd;color:#14213d;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;padding:9px 18px 4px;font-size:.7rem;font-weight:700}
+.top{background:linear-gradient(160deg,#1b5cff,#0a2a7a);color:#fff;padding:6px 18px 22px}
+.top .hi{font-size:.8rem;opacity:.85}.top .bal{font-size:1.9rem;font-weight:800}
+.logo{font-weight:900;font-size:1.05rem;letter-spacing:-.5px}
+.body{flex:1;padding:8px 16px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#fff;border:1px solid #e1e7f5;border-radius:16px;padding:14px 8px;text-align:center;font-weight:700;font-size:.82rem;cursor:pointer;font-family:inherit;color:inherit}
+.tile .ic{font-size:1.5rem;display:block;margin-bottom:4px}
+.row{background:#fff;border:1px solid #e1e7f5;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+.row small{color:#6b7694;display:block;font-size:.68rem}
+.btn{background:#1b5cff;color:#fff;border:0;border-radius:26px;padding:13px;font-weight:800;font-size:.95rem;font-family:inherit;cursor:pointer;width:100%}
+.btn.off{background:#b9c4e0}
+.nav{display:flex;align-items:center;gap:8px;padding:4px 14px 6px;font-weight:800}
+.nav span{cursor:pointer;font-size:1.3rem;line-height:1}
+.cam{flex:1;background:#101626;margin:0 14px;border-radius:20px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.frame{width:150px;height:150px;border:3px solid #fff;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:3.6rem;color:#fff}
+.big{text-align:center;font-size:2rem;font-weight:800;margin:2px 0}
+.dots{display:flex;gap:10px;justify-content:center;margin:4px 0}
+.dots i{width:13px;height:13px;border-radius:50%;border:2px solid #1b5cff}.dots i.on{background:#1b5cff}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pad button{background:#fff;border:1px solid #e1e7f5;border-radius:12px;padding:9px 0;font-size:1.1rem;font-weight:700;font-family:inherit;cursor:pointer;color:inherit}
+.field{background:#fff;border:2px solid #1b5cff;border-radius:14px;padding:11px 14px;font-size:1.25rem;font-weight:800;letter-spacing:1px;min-height:48px}
+.field.empty{color:#9aa6c4;font-weight:600;font-size:.95rem;letter-spacing:0}
+.chips{display:flex;gap:8px}.chips button{flex:1;background:#fff;border:1px solid #e1e7f5;border-radius:14px;padding:11px 0;font-weight:800;font-family:inherit;cursor:pointer;color:inherit}
+.step{display:flex;gap:12px;justify-content:center;align-items:center}
+.step button{width:44px;height:44px;border-radius:50%;border:0;background:#e3eaff;color:#1b5cff;font-size:1.5rem;font-weight:800;cursor:pointer}
+.check{width:70px;height:70px;border-radius:50%;background:var(--ok);color:#fff;font-size:2.3rem;display:flex;align-items:center;justify-content:center;margin:10px auto 4px}
+.sys{display:flex;justify-content:space-around;background:#0b0f1c;padding:7px 0 9px}
+.sys button{background:none;border:0;color:#fff;font-size:1.15rem;cursor:pointer;width:60px}
+.sys button:disabled{opacity:.25;cursor:default}
+.hint{position:relative;z-index:2;animation:pulse 1.4s infinite;outline:3px solid #ffb21e;outline-offset:2px}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,178,30,.35)}}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.coach{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.coach .n{font-size:.78rem;color:var(--muted);font-weight:700}
+.coach h2{margin:2px 0 4px;font-size:1.05rem}.coach p{margin:0;font-size:.92rem;line-height:1.45}
+.prog{height:6px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+.prog div{height:100%;background:var(--blue);transition:width .3s}
+.steps{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.steps h3{margin:0 0 8px;font-size:.95rem}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.steps li{display:flex;gap:10px;align-items:center;font-size:.88rem;color:var(--muted)}
+.steps li b{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.72rem;flex:none}
+.steps li.done{color:var(--ink)}.steps li.done b{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps li.now{color:var(--ink);font-weight:800}.steps li.now b{border-color:#ffb21e;background:#ffb21e;color:#14213d}
+.note{font-size:.72rem;color:var(--muted);max-width:340px;text-align:center;margin:0}
+html[data-theme="dark"] h1,html[data-theme="dark"] .sub{color:#fff}
+html.high-contrast h1,html.high-contrast .sub{color:#fff}
+html.big-text{font-size:120%}
+html.high-contrast{--bg:#000;--ink:#fff;--muted:#fff;--card:#000;--line:#ffea00;--blue:#ffea00;--ok:#ffea00}
+html.high-contrast body{background:#000;color:#fff}
+html.high-contrast .phone{border:3px solid #ffea00}
+html.high-contrast .screen{background:#000;color:#fff}
+html.high-contrast .top,html.high-contrast .sys{background:#000;color:#fff;border-color:#ffea00}
+html.high-contrast .tile,html.high-contrast .row,html.high-contrast .pad button,html.high-contrast .chips button,html.high-contrast .field{background:#000;color:#fff;border:2px solid #ffea00}
+html.high-contrast .btn{background:#ffea00;color:#000}
+html.high-contrast .btn.off{background:#000;color:#fff;border:2px solid #ffea00}
+html.high-contrast .steps li,html.high-contrast .coach .n{color:#fff}
+html.high-contrast .steps li b{border-color:#ffea00}
+html.high-contrast .steps li.done b{background:#ffea00;color:#000}
+html.high-contrast .steps li.now b{background:#ffb21e;color:#000}
+@media (min-width:850px){
+  body{display:grid;width:min(100%,900px);grid-template-columns:minmax(350px,390px) minmax(340px,400px);justify-content:center;align-content:start;align-items:start;column-gap:24px;margin:0 auto}
+  h1,.sub{grid-column:1/-1}
+  .phone{grid-column:1;grid-row:3;width:min(390px,100%);height:760px}
+  .guide-panel{grid-column:2;grid-row:3;width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px}
+  .coach,.steps{width:100%;max-width:400px}
+  .note{max-width:400px;text-align:left;padding:0 4px}
+}
+@media (max-width:849px){.guide-panel{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}}
+html.high-contrast .dots i{border-color:#ffea00}
+html.high-contrast .dots i.on{background:#ffea00}
+</style>
+</head>
+<body>
+<h1>Cómo pagar con Yappy</h1>
+<p class="sub">Toca lo resaltado en naranja. Usa ◀ y ▶ del celular para ir atrás y adelante.</p>
+<div class="phone"><div class="screen" id="screen"></div></div>
+<div class="guide-panel">
+<div class="coach" aria-live="polite">
+  <div class="n" id="n"></div><h2 id="t"></h2><p id="d"></p>
+  <div class="prog"><div id="p"></div></div>
+</div>
+<div class="steps"><h3>Los pasos que vas haciendo</h3><ol id="list"></ol></div>
+<p class="note">Simulación educativa con diseño inspirado en Yappy. No es la app oficial ni se mueve dinero real.</p>
+</div>
+
+<script>
+var P=["home"],I=0,flow="qr",phone="",amt=0,pin="";
+var CON={"61234567":"María Pérez","69876543":"Luis Gómez"};
+var LBL={home:"Abrir Yappy",choose:"Tocar Pagar y elegir cómo",scan:"Escanear el código QR",num:"Escribir el número",amount:"Elegir el monto",confirm:"Revisar y confirmar",pin:"Ingresar tu clave",done:"Ver el comprobante"};
+function cur(){return P[I]}
+function fmt(p){return p.length>4?p.slice(0,4)+"-"+p.slice(4):p}
+function who(){return flow=="qr"?"Café Central":(CON[phone]||"Celular "+fmt(phone))}
+function money(){return flow=="qr"?12.5:amt}
+function go(s){P=P.slice(0,I+1);P.push(s);I++;pin="";render()}
+function flowList(){return flow=="qr"?["home","choose","scan","confirm","pin","done"]:["home","choose","num","amount","confirm","pin","done"]}
+function kp(h){var k="";["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(function(x){k+=x?'<button data-k="'+x+'"'+(h&&x=="5"?' class="hint"':'')+'>'+x+'</button>':'<span></span>'});return '<div class="pad">'+k+'</div>'}
+function nav(t){return '<div class="nav"><span data-n="b">‹</span><b>'+t+'</b></div>'}
+function html(){
+  var s=cur(),h='<div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>';
+  if(s=="home")h+='<div class="top"><div class="logo">yappy</div><div class="hi">Hola, Ana</div><div class="bal">B/. 148.20</div></div><div class="body"><div class="grid"><button class="tile hint" data-go="choose"><span class="ic">📲</span>Pagar</button><button class="tile" data-x><span class="ic">💸</span>Enviar</button><button class="tile" data-x><span class="ic">🧾</span>Cobrar</button><button class="tile" data-x><span class="ic">🕘</span>Historial</button></div><div class="row"><div>Café Central<small>Ayer</small></div><b>- B/. 3.50</b></div><div class="row"><div>Recarga<small>Lun</small></div><b>+ B/. 20.00</b></div></div>';
+  if(s=="choose")h+=nav("Pagar")+'<div class="body"><button class="tile hint" data-go="scan" data-flow="qr" style="text-align:left;padding:16px"><span class="ic">▣</span>Escanear QR<small style="display:block;font-weight:400">Paga a un comercio</small></button><button class="tile hint" data-go="num" data-flow="num" style="text-align:left;padding:16px"><span class="ic">☎</span>A un número<small style="display:block;font-weight:400">Envía Yappy a una persona</small></button></div>';
+  if(s=="scan")h+=nav("Escanear QR")+'<div class="cam hint" data-go="confirm"><div class="frame">▦</div></div><p style="text-align:center;font-size:.78rem;margin:12px">Centra el código dentro del cuadro</p>';
+  if(s=="num"){var ok=phone.length==8;h+=nav("Enviar a un número")+'<div class="body"><div class="field'+(phone?'':' empty')+'">'+(phone?fmt(phone):"Número de celular")+'</div><div class="chips"><button data-c="61234567"'+(phone?'':' class="hint"')+'>María Pérez</button><button data-c="69876543">Luis Gómez</button></div>'+kp(false)+'<button class="btn'+(ok?' hint':' off')+'" data-go="amount"'+(ok?'':' data-off')+'>Continuar</button></div>';}
+  if(s=="amount")h+=nav("Monto")+'<div class="body"><div class="row"><div>Para<small>'+who()+' · '+fmt(phone)+'</small></div></div><div class="big">B/. '+amt.toFixed(2)+'</div><div class="step"><button data-amt="-1">−</button><button data-amt="1">+</button></div><div class="chips"><button data-set="5">5</button><button data-set="10"'+(amt?'':' class="hint"')+'>10</button><button data-set="20">20</button></div><div style="flex:1"></div><button class="btn'+(amt>0?' hint':' off')+'" data-go="confirm"'+(amt>0?'':' data-off')+'>Continuar</button></div>';
+  if(s=="confirm")h+=nav("Confirmar")+'<div class="body"><div class="row"><div>'+(flow=="qr"?"Pagas a":"Envías a")+'<small>'+(flow=="qr"?"Café Central, Panamá":who()+' · '+fmt(phone))+'</small></div></div><div class="big">B/. '+money().toFixed(2)+'</div><div class="row"><div>Desde<small>Cuenta Yappy</small></div><b>Saldo 148.20</b></div><div style="flex:1"></div><button class="btn hint" data-go="pin">Continuar</button></div>';
+  if(s=="pin"){var d="";for(var i=0;i<4;i++)d+='<i class="'+(i<pin.length?'on':'')+'"></i>';h+=nav("Tu clave")+'<div class="body"><p style="text-align:center;margin:4px 0;font-size:.85rem">Ingresa tu clave de 4 dígitos</p><div class="dots">'+d+'</div>'+kp(!pin)+'</div>';}
+  if(s=="done")h+='<div class="body" style="justify-content:center"><div class="check">✓</div><div style="text-align:center;font-weight:800">'+(flow=="qr"?"Pago exitoso":"Yappy enviado")+'</div><div class="big">B/. '+money().toFixed(2)+'</div><div class="row"><div>'+(flow=="qr"?"Comercio":"Para")+'<small>'+who()+'</small></div></div><div class="row"><div>Comprobante<small>N.º 004821937</small></div></div><button class="btn hint" data-fin>Finalizar</button></div>';
+  h+='<div class="sys"><button data-n="b" aria-label="Atrás"'+(I>0?'':' disabled')+'>◀</button><button data-n="h" aria-label="Inicio">●</button><button data-n="f" aria-label="Adelante"'+(I<P.length-1?'':' disabled')+'>▶</button></div>';
+  return h;
+}
+function info(){var s=cur();return {
+home:["Inicio","Toca “Pagar”","Abre Yappy. Verás tu saldo y los botones principales. Toca “Pagar”."],
+choose:["Cómo pagar","Elige una opción","“Escanear QR” es para comercios. “A un número” es para enviarle Yappy a una persona. Puedes volver con ◀ y probar la otra."],
+scan:["Escanear","Apunta al código QR","Coloca el QR del comercio en el cuadro. Toca el recuadro para simular el escaneo."],
+num:["Número","Escribe el número de celular","Toca un contacto reciente o escribe 8 dígitos con el teclado. Cuando esté completo, toca “Continuar”."],
+amount:["Monto","Elige cuánto enviar","Toca un monto rápido o usa + y −. Luego toca “Continuar”."],
+confirm:["Confirmar","Revisa los datos","Verifica a quién pagas, el monto y la cuenta. Si todo está bien, toca “Continuar”."],
+pin:["Clave","Ingresa tu clave de 4 dígitos","Marca cualquier clave en esta práctica. En la app real usas tu clave o tu huella."],
+done:["Listo","¡Operación completada!","Recibes un comprobante. Toca “Finalizar” para volver al inicio."]}[s]}
+function render(){
+  document.getElementById("screen").innerHTML=html();
+  var f=flowList(),c=f.indexOf(cur()),i=info();
+  document.getElementById("n").textContent="Paso "+(c+1)+" de "+f.length+" · "+i[0];
+  document.getElementById("t").textContent=i[1];document.getElementById("d").textContent=i[2];
+  document.getElementById("p").style.width=((c+1)/f.length*100)+"%";
+  document.getElementById("list").innerHTML=f.map(function(s,k){return '<li class="'+(k<c?'done':k==c?'now':'')+'"><b>'+(k<c?'✓':k+1)+'</b>'+LBL[s]+'</li>'}).join("");
+}
+document.getElementById("screen").addEventListener("click",function(e){
+  var el=e.target.closest("[data-go],[data-k],[data-c],[data-amt],[data-set],[data-n],[data-x],[data-fin]");if(!el||el.disabled)return;
+  var d=el.dataset;
+  if(d.n){if(d.n=="b"&&I>0){I--;pin=""}else if(d.n=="f"&&I<P.length-1){I++;pin=""}else if(d.n=="h"){go("home");return}render();return}
+  if(d.fin!==undefined){if(window.parent!==window)window.parent.postMessage({type:"abrecaminos-yappy-complete"},window.location.origin);P=["home"];I=0;flow="qr";phone="";amt=0;pin="";render();return}
+  if(d.k!==undefined){var k=d.k;
+    if(cur()=="pin"){if(k=="⌫")pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;if(pin.length==4){go("done");return}}
+    else{if(k=="⌫")phone=phone.slice(0,-1);else if(phone.length<8)phone+=k}
+    render();return}
+  if(d.c){phone=d.c;render();return}
+  if(d.amt){amt=Math.max(0,amt+Number(d.amt));render();return}
+  if(d.set){amt=Number(d.set);render();return}
+  if(d.go){if(d.off!==undefined){el.classList.add("shake");return}if(d.flow)flow=d.flow;go(d.go);return}
+  el.classList.add("shake");setTimeout(function(){el.classList.remove("shake")},300);
+});
+window.addEventListener("message",function(event){
+  if(event.origin!==window.location.origin||event.source!==window.parent||event.data?.type!=="abrecaminos-reference-accessibility")return;
+  document.documentElement.dataset.theme=event.data.dark?"dark":"light";
+  document.documentElement.classList.toggle("big-text",!!event.data.large);
+  document.documentElement.classList.toggle("high-contrast",!!event.data.contrast);
+});
+render();
+</script>
+</body>
+</html>

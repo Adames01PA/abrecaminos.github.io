@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AbreCaminos | Hecho para ti</title>
+  <meta name="description" content="AbreCaminos, una experiencia digital más fácil, clara y segura para adultos mayores en Panamá." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- ===== CSS EXTERNO ===== -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header" aria-label="Encabezado principal"><div class="nav-shell"><a href="index.html" class="brand" aria-label="AbreCaminos inicio"><span class="brand-mark" aria-hidden="true"></span><span>AbreCaminos</span></a><nav class="desktop-nav" aria-label="Navegación de escritorio"><div class="nav-item"><button class="nav-button" type="button" aria-expanded="false">Nosotros <span class="chevron">▾</span></button><div class="dropdown"><a href="nosotros/index.html">Historia</a><a href="ubicacion/index.html">Ubicación</a><a href="contacto/index.html">Contacto</a></div></div><div class="nav-item"><button class="nav-button" type="button" aria-expanded="false">Servicios <span class="chevron">▾</span></button><div class="dropdown"><a href="servicios/index.html">Nuestros servicios</a><a href="servicios/index.html#marketing">Estrategia publicitaria</a><a href="servicios/index.html#afiliacion">Marketing de afiliación</a><a href="servicios/index.html#cupones">Cupones y premiaciones</a><a href="servicios/index.html#habilidades">Colaboración Banco General</a><a href="servicios/index.html#medicion">Medición de aceptación</a></div></div><a class="direct-link" href="orientacion/index.html">Orientación ciudadana</a><a class="direct-link" href="faq/index.html">FAQ</a></nav><div class="nav-actions"><button class="access-btn" type="button" id="accessBtn" aria-expanded="false" aria-controls="accessPanel">♿ <span>Accesibilidad</span></button><button class="hamburger" type="button" id="hamburger" aria-expanded="false" aria-controls="mobileNav">☰</button></div></div><nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil"><div class="nav-item"><button class="nav-button" type="button" aria-expanded="false">Nosotros <span class="chevron">▾</span></button><div class="dropdown"><a href="nosotros/index.html">Historia</a><a href="ubicacion/index.html">Ubicación</a><a href="contacto/index.html">Contacto</a></div></div><div class="nav-item"><button class="nav-button" type="button" aria-expanded="false">Servicios <span class="chevron">▾</span></button><div class="dropdown"><a href="servicios/index.html">Nuestros servicios</a><a href="servicios/index.html#marketing">Estrategia publicitaria</a><a href="servicios/index.html#afiliacion">Marketing de afiliación</a><a href="servicios/index.html#cupones">Cupones y premiaciones</a><a href="servicios/index.html#habilidades">Colaboración Banco General</a><a href="servicios/index.html#medicion">Medición de aceptación</a></div></div><a class="direct-link" href="orientacion/index.html">Orientación ciudadana</a><a class="direct-link" href="faq/index.html">FAQ</a></nav></header>
+
+  <aside class="access-panel" id="accessPanel" aria-label="Panel de accesibilidad">
+    <h2>Opciones de accesibilidad</h2>
+    <div class="toggle-row"><span>Modo oscuro</span><label class="switch"><input type="checkbox" id="darkToggle"><span class="slider"></span></label></div>
+    <div class="toggle-row"><span>Texto grande</span><label class="switch"><input type="checkbox" id="bigToggle"><span class="slider"></span></label></div>
+    <div class="toggle-row"><span>Alto contraste</span><label class="switch"><input type="checkbox" id="contrastToggle"><span class="slider"></span></label></div>
+    <button class="read-btn" type="button" id="readPage">🔊 Leer esta página</button>
+<button class="read-btn stop-read-btn" type="button" id="stopReading">⏹ Detener lectura</button>
+  </aside>
+
+  <main id="main">
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="badge">💙 Pensado para ti: más simple, más grande y más seguro</span>
+            <h1>AbreCaminos, hecho para ti</h1>
+            <p>Una experiencia más fácil, clara y segura para tu día a día. Tu dinero, en tus manos, a tu manera.</p>
+            <div class="hero-actions">
+              <a href="orientacion/index.html" class="btn btn-primary">Comienza Ahora</a>
+              <a href="faq/index.html" class="btn btn-ghost">Ver preguntas frecuentes</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="visual-card">
+              <img
+                src="img/inicio/fathers.png"
+                alt="Pantalla de bienvenida de AbreCaminos"
+                class="hero-image">
+            </div>
+          </div>
+        </div>
+        <div class="trust-strip" aria-label="Franja de confianza">
+          <div class="trust-item"><span>🧭</span><div><strong>Guías paso a paso</strong><small>Orientación sencilla para practicar trámites digitales comunes.</small></div></div>
+          <div class="trust-item"><span>🛡️</span><div><strong>Prácticas sin riesgo</strong><small>Las simulaciones no se conectan con sistemas oficiales ni envían datos.</small></div></div>
+          <div class="trust-item"><span>⏱️</span><div><strong>Aprende a tu ritmo</strong><small>Avanza, vuelve atrás y consulta los pasos mientras practicas.</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DIVISOR ===== -->
+    <div class="section-divider"><div class="container"><hr></div></div>
+
+    <!-- ===== CÓMO FUNCIONA ===== -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">📲 Cómo funciona</span>
+          <h2>Seis pasos claros para usar AbreCaminos</h2>
+          <p>AbreCaminos te acompaña mientras practicas trámites digitales con instrucciones sencillas y datos ficticios.</p>
+        </div>
+
+        <!-- Grid de 6 pasos en 3 columnas -->
+        <div class="pasos-grid">
+          <article class="card step-card"><div class="num">1</div><h3>Abre Orientación Ciudadana</h3><p>Entra desde el menú de AbreCaminos y explora las prácticas disponibles.</p></article>
+          <article class="card step-card"><div class="num">2</div><h3>Elige el trámite</h3><p>Practica con Yappy, Mi Farma Digital, Panamá Conecta, el 311 o Mi Caja Digital.</p></article>
+          <article class="card step-card"><div class="num">3</div><h3>Revisa antes de empezar</h3><p>Lee qué necesitas, dónde se hace y las recomendaciones para cuidar tus datos.</p></article>
+          <article class="card step-card"><div class="num">4</div><h3>Practica en el celular</h3><p>Toca las opciones, completa campos de ejemplo y recorre las pantallas a tu ritmo.</p></article>
+          <article class="card step-card"><div class="num">5</div><h3>Sigue la guía paso a paso</h3><p>Consulta las indicaciones y el avance junto al celular. Usa sus controles para avanzar o volver.</p></article>
+          <article class="card step-card"><div class="num">6</div><h3>Termina con confianza</h3><p>Al finalizar, recuerda que fue una práctica: no se envían datos ni se realiza el trámite real.</p></article>
+        </div>
+
+        <div class="tips-row">
+          <div class="tip"><span>🔒</span><span>No compartas tu clave.</span></div>
+          <div class="tip"><span>🔔</span><span>Revisa tus alertas.</span></div>
+          <div class="tip"><span>👨‍👩‍👧</span><span>Pide ayuda familiar.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="orientacion"><div class="container"><div class="section-title"><span class="eyebrow">🧭 Orientación ciudadana</span><h2>Haz tus trámites con más confianza</h2><p>Guías sencillas e interactivas para conocer los pasos de algunos trámites públicos. Practica a tu ritmo, paso a paso.</p></div><div class="orientation-tramites home-tramites"><a class="orientation-choice" href="orientacion/yappy.html">Pagar a un comercio con Yappy</a><a class="orientation-choice" href="orientacion/farma.html">Buscar un medicamento (Mi Farma Digital)</a><a class="orientation-choice" href="orientacion/record.html">Solicitar el récord policivo (Panamá Conecta)</a><a class="orientation-choice" href="orientacion/wallet.html">Presentar una queja o reporte ciudadano al 311</a><a class="orientation-choice" href="orientacion/caja.html">Mi Caja Digital: citas médicas y ficha digital</a></div><div class="orientation-actions home-orientation-cta"><a class="btn btn-primary" href="orientacion/index.html">Comienza ahora</a></div><p class="orientation-legal">Prototipo académico demostrativo. No se conecta con sistemas oficiales ni realiza trámites.</p></div></section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer"><div class="container"><div class="footer-grid"><div><h3>AbreCaminos</h3><p>Una experiencia digital clara y accesible para practicar trámites digitales con confianza.</p></div><div><h4>Navegación</h4><a href="index.html">Inicio</a><a href="nosotros/index.html">Nosotros</a><a href="servicios/index.html">Servicios</a><a href="orientacion/index.html">Orientación Ciudadana</a><a href="faq/index.html">FAQ</a></div><div><h4>Explora</h4><a href="index.html#como-funciona">Cómo funciona</a><a href="servicios/index.html#cupones">Cupones y premiaciones</a><a href="servicios/index.html#habilidades">Video</a><a href="servicios/index.html#medicion">Medición</a></div><div><h4>Contacto</h4><a href="contacto/index.html">ayuda@abrecaminos.com</a><a href="contacto/index.html">6328-8353</a><a href="ubicacion/index.html">Ciudad de Panamá</a></div></div><div class="footer-bottom">© 2026 AbreCaminos. Sitio demostrativo educativo.</div></div></footer>
+
+  <!-- ===== CHATBOT ===== -->
+  <button class="chat-toggle" type="button" id="chatToggle" aria-label="Abrir asistente de AbreCaminos" aria-expanded="false" aria-controls="chatPanel">💬</button>
+  <section class="chat-panel" id="chatPanel" aria-label="Asistente informativo de AbreCaminos" aria-hidden="true">
+    <div class="chat-head">
+      <div><strong>Guía virtual de AbreCaminos</strong><span class="status">Ayuda informativa</span></div>
+      <button class="close-chat" type="button" id="closeChat" aria-label="Cerrar chatbot">×</button>
+    </div>
+    <div class="chat-body" id="chatBody" aria-live="polite" aria-relevant="additions text">
+      <div class="msg bot">¡Hola! Soy la guía virtual de AbreCaminos. Puedo orientarte sobre las prácticas, los trámites disponibles y cómo cuidar tus datos. Este sitio es un prototipo: no realiza trámites ni se conecta con instituciones.</div>
+      <div class="quick-replies" id="quickReplies">
+        <button type="button">¿Cómo empiezo?</button>
+        <button type="button">¿Qué trámites puedo practicar?</button>
+        <button type="button">¿Puedo usar mis datos?</button>
+        <button type="button">Accesibilidad</button>
+      </div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Escribe tu pregunta..." autocomplete="off" aria-label="Pregunta para la guía virtual">
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <!-- ===== JAVASCRIPT EXTERNO ===== -->
+  <script src="script.js"></script>
+  <script src="chatbot.js"></script>
+<script src="speech-control.js"></script></body>
+</html>
+
+

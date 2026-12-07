@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo presentar un reporte o queja al 311</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef1f7;--ink:#14213d;--muted:#5b6785;--card:#fff;--line:#d9e0f0;--ok:#14a86b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--ink:#eaf0ff;--muted:#9aa8c9;--card:#1a2238;--line:#2a3555}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{background:transparent}
+body{margin:0;color:var(--ink);font-family:"Nunito","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 12px 28px}
+h1{font-size:1.25rem;margin:0;text-align:center;color:#14213d}
+.sub{margin:0;color:#34445b;font-size:.9rem;text-align:center;max-width:460px}
+.phone{width:min(360px,100%);height:710px;border-radius:40px;background:#0b0f1c;padding:11px;box-shadow:0 18px 40px rgba(10,30,70,.35)}
+.screen{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:#fff;color:#14213d;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;padding:9px 18px 4px;font-size:.7rem;font-weight:700}
+.bar{display:flex;align-items:center;gap:8px;margin:2px 10px 6px;background:#eef1f6;border-radius:20px;padding:7px 12px;font-size:.78rem}
+.url{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:700}
+.tabs{border:2px solid #555;border-radius:5px;font-size:.6rem;padding:0 4px;font-weight:800}
+.page{flex:1;overflow-y:auto;display:flex;flex-direction:column;background:#f6f8fc}
+.pad{padding:10px 16px;display:flex;flex-direction:column;gap:9px}
+.wall{flex:1;background:linear-gradient(170deg,#3d6bff,#7b3fe4 60%,#ff7a59);display:flex;flex-direction:column;justify-content:flex-end;padding:22px 18px 16px;color:#fff}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px;text-align:center}
+.app{background:none;border:0;color:#fff;font-family:inherit;font-size:.62rem;cursor:pointer}
+.app i{display:flex;width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.9);align-items:center;justify-content:center;font-style:normal;font-size:1.6rem;margin:0 auto 4px}
+.glogo{text-align:center;font-size:2.2rem;font-weight:800;letter-spacing:-1px;margin:26px 0 14px;color:#4285f4}
+.sbox{border:1px solid #ccd3e0;border-radius:26px;padding:12px 16px;font-size:.9rem;color:#8795ad;background:#fff;cursor:pointer;margin:0 16px}
+.sbox.on{color:#14213d;font-weight:600}
+.sug{padding:11px 16px;border-bottom:1px solid #eef1f6;font-size:.88rem;cursor:pointer;background:#fff;border:0;border-bottom:1px solid #eef1f6;font-family:inherit;text-align:left;width:100%;color:inherit}
+.res{padding:8px 16px;cursor:pointer;background:#fff;border:0;border-bottom:1px solid #eef1f6;text-align:left;font-family:inherit;color:inherit;width:100%}
+.res small{color:#5a6a85;display:block;font-size:.68rem}.res b{color:#1a0dab;font-size:.9rem;display:block;margin:1px 0}.res p{margin:2px 0 0;font-size:.74rem;color:#4a5568}
+.ad{font-size:.62rem;font-weight:800;border:1px solid #333;border-radius:4px;padding:0 3px;margin-right:5px}
+.hd311{background:linear-gradient(160deg,#0b3d91,#0a8f8f);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.hd311 b{font-size:1.5rem;letter-spacing:-1px}.hd311 span{font-size:.7rem;line-height:1.2}
+.ban{background:#fff4d6;border:1px solid #f2d27a;border-radius:10px;padding:8px 10px;font-size:.74rem}
+.hdt{font-weight:800;font-size:1rem}
+.lbl{font-size:.74rem;font-weight:800;margin-bottom:-4px}
+.inp{border:1.5px solid #c8d1e3;background:#fff;border-radius:10px;padding:11px 12px;font-size:.86rem;color:#8795ad;cursor:pointer;min-height:42px;line-height:1.4}
+.inp.fill{color:#14213d;font-weight:600;border-color:#0b3d91}
+.btn{background:#0b3d91;color:#fff;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:.9rem;font-family:inherit;cursor:pointer;width:100%}
+.btn.org{background:#f28c00}.btn.red{background:#d6282c}.btn.off{background:#b9c4e0}.btn.ghost{background:#e3eaff;color:#0b3d91}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid #c8d1e3;border-radius:12px;padding:10px 12px;font-size:.82rem;cursor:pointer;background:#fff;font-family:inherit;color:inherit;width:100%;text-align:left}
+.opt small{display:block;color:#6b7694;font-size:.68rem;font-weight:400}
+.opt i{width:16px;height:16px;border-radius:50%;border:2px solid #8795ad;flex:none}
+.opt.chk i{border-radius:4px}
+.opt.sel{border-color:#0b3d91;background:#eef3ff;font-weight:700}.opt.sel i{background:#0b3d91;border-color:#0b3d91}
+.okb{background:#e5f6ee;border:1px solid #b7e4cf;border-radius:10px;padding:9px 12px;font-size:.8rem;font-weight:700}
+.alert{background:#fde8e8;border:2px solid #d6282c;border-radius:12px;padding:12px;font-size:.84rem;line-height:1.5}
+.map{height:170px;border-radius:12px;background:linear-gradient(#dfe9d8,#cfdfc4);border:1px solid #c8d1e3;position:relative;overflow:hidden}
+.map:before{content:"";position:absolute;left:-10%;top:45%;width:120%;height:22px;background:#fff;transform:rotate(-8deg)}
+.map:after{content:"";position:absolute;left:55%;top:-10%;width:20px;height:120%;background:#fff;transform:rotate(10deg)}
+.pin{position:absolute;left:46%;top:30%;font-size:2rem;z-index:2}
+.thumb{height:90px;border-radius:12px;background:linear-gradient(135deg,#8a8f98,#4a4f57);display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:#fff}
+.sum{background:#fff;border:1px solid #e1e7f5;border-radius:12px;padding:8px 12px;font-size:.78rem}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #eef1f6}.sum div:last-child{border:0}.sum b{text-align:right}
+.case{background:#fff;border:2px dashed #0b3d91;border-radius:12px;text-align:center;padding:12px}
+.case b{display:block;font-size:1.2rem;color:#0b3d91;letter-spacing:.5px}
+.tl{display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid #e1e7f5;border-radius:12px;padding:10px 14px}
+.tl div{display:flex;gap:10px;align-items:center;font-size:.8rem;padding:6px 0;color:#8795ad}
+.tl i{width:16px;height:16px;border-radius:50%;background:#d9e0f0;flex:none}
+.tl .d{color:#14213d}.tl .d i{background:#14a86b}.tl .n{color:#14213d;font-weight:800}.tl .n i{background:#f28c00}
+.toast{position:absolute;left:14px;right:14px;bottom:56px;background:#14213d;color:#fff;border-radius:12px;padding:10px 12px;font-size:.76rem;z-index:6}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:22px;z-index:4}
+.dlg{background:#fff;border-radius:20px;padding:18px;width:100%;display:flex;flex-direction:column;gap:8px;text-align:center;font-size:.86rem}
+.dlg button{background:#f1f4fb;border:0;border-radius:12px;padding:12px;font-weight:800;color:#0b3d91;font-family:inherit;cursor:pointer;font-size:.82rem}
+.sys{display:flex;justify-content:space-around;background:#0b0f1c;padding:7px 0 9px}
+.sys button{background:none;border:0;color:#fff;font-size:1.15rem;cursor:pointer;width:60px}
+.sys button:disabled{opacity:.25;cursor:default}
+.hint{position:relative;z-index:2;animation:pulse 1.4s infinite;outline:3px solid #ffb21e;outline-offset:2px}
+.dim .hint{z-index:5}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,178,30,.35)}}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.coach,.steps{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.coach .n{font-size:.78rem;color:var(--muted);font-weight:700}
+.coach h2{margin:2px 0 4px;font-size:1.05rem}.coach p{margin:0;font-size:.92rem;line-height:1.45}
+.prog{height:6px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+.prog div{height:100%;background:#1b5cff;transition:width .3s}
+.steps h3{margin:0 0 8px;font-size:.95rem}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.steps li{display:flex;gap:10px;align-items:center;font-size:.88rem;color:var(--muted)}
+.steps li b{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.72rem;flex:none}
+.steps li.done{color:var(--ink)}.steps li.done b{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps li.now{color:var(--ink);font-weight:800}.steps li.now b{border-color:#ffb21e;background:#ffb21e;color:#14213d}
+.warn{width:min(760px,100%);background:#fde8e8;border:1px solid #f2b3b3;color:#5a1a1a;border-radius:14px;padding:10px 14px;font-size:.84rem;line-height:1.45}
+.note{font-size:.72rem;color:var(--muted);max-width:400px;text-align:center;margin:0}
+html[data-theme="dark"] h1,html[data-theme="dark"] .sub{color:#fff}
+html.high-contrast h1,html.high-contrast .sub{color:#fff}
+html.big-text{font-size:120%}
+html.high-contrast{--bg:#000;--ink:#fff;--muted:#fff;--card:#000;--line:#ffea00;--ok:#ffea00}
+html.high-contrast body{background:#000;color:#fff}
+html.high-contrast .phone{border:3px solid #ffea00}
+html.high-contrast .screen{background:#000;color:#fff}
+html.high-contrast .bar,html.high-contrast .pn,html.high-contrast .hero,html.high-contrast .sys{background:#000;color:#fff;border-color:#ffea00}
+html.high-contrast .wall{background:#000;color:#fff;border:2px solid #ffea00}
+html.high-contrast .app i,html.high-contrast .sbox,html.high-contrast .sug,html.high-contrast .res,html.high-contrast .inp,html.high-contrast .opt,html.high-contrast .sum,html.high-contrast .case,html.high-contrast .tl,html.high-contrast .dlg{background:#000;color:#fff;border:2px solid #ffea00}
+html.high-contrast .res b,html.high-contrast .case b{color:#ffea00}
+html.high-contrast .btn,html.high-contrast .btn.org,html.high-contrast .btn.red,html.high-contrast .btn.off,html.high-contrast .btn.ghost{background:#ffea00;color:#000}
+html.high-contrast .alert,html.high-contrast .warn,html.high-contrast .ban,html.high-contrast .okb{background:#000;color:#fff;border:2px solid #ffea00}
+html.high-contrast .steps li,html.high-contrast .coach .n{color:#fff}
+html.high-contrast .steps li b{border-color:#ffea00}
+html.high-contrast .steps li.done b{background:#ffea00;color:#000}
+html.high-contrast .steps li.now b{background:#ffb21e;color:#000}
+@media (min-width:850px){
+  body{display:grid;width:min(100%,900px);grid-template-columns:minmax(330px,360px) minmax(340px,400px);justify-content:center;align-content:start;align-items:start;column-gap:24px;margin:0 auto}
+  h1,.sub,.warn{grid-column:1/-1}
+  .phone{grid-column:1;grid-row:4;width:min(360px,100%);height:710px}
+  .guide-panel{grid-column:2;grid-row:4;width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px}
+  .coach,.steps{width:100%;max-width:400px}
+  .note{max-width:400px;text-align:left;padding:0 4px}
+}
+@media (max-width:849px){.guide-panel{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}}
+</style>
+</head>
+<body>
+<h1>Reporte o queja al 311 🇵🇦</h1>
+<p class="sub">Practica cómo presentar un reporte ciudadano desde el portal 311.gob.pa. Toca lo resaltado en naranja y usa ◀ ● ▶ del celular.</p>
+<div class="warn"><b>Importante:</b> el 311 no atiende emergencias. Si hay peligro inmediato, heridos o un delito en curso, llama al <b>911</b>.</div>
+<div class="phone"><div class="screen" id="screen"></div></div>
+<div class="guide-panel"><div class="coach" aria-live="polite"><div class="n" id="n"></div><h2 id="t"></h2><p id="d"></p><div class="prog"><div id="p"></div></div></div>
+<div class="steps"><h3>Los pasos que vas haciendo</h3><ol id="list"></ol></div>
+<p class="note">Simulación educativa basada en información de la Autoridad Nacional para la Innovación Gubernamental (AIG) y el Centro de Atención Ciudadana 311. Los datos de la persona y el número de caso son ficticios, y no se envía nada. Las pantallas, categorías y campos pueden diferir del portal real, que cambia con el tiempo: confirma siempre en 311.gob.pa o llamando al 311.</p>
+</div>
+
+<script>
+var P=["phone"],I=0,typed=0,tipo=-1,cat=-1,sub=-1,F={},loc=0,ph=0,dk=[0,0],sending=0,cp=0,sg=0,cl=0,T="",tt;
+var V={desc:"Hay una alcantarilla sin tapa en la calle y puede causar un accidente.",ref:"Frente a la tienda La Esquina, cerca de la parada de bus.",nom:"Ana María Pérez Gómez",ced:"8-123-4567",tel:"6123-4567",mail:"ana.perez@example.com"};
+var TIPOS=[["Reporte ciudadano","Un problema en tu comunidad o servicio"],["Queja","Inconformidad con un servicio público"],["Denuncia","Una irregularidad que quieres reportar"],["Sugerencia","Una idea para mejorar"],["Consulta","Información sobre un trámite"]];
+var CATS=["Agua, Alcantarillados y Lluvias","Aprobaciones y Temas Legales","Atención al consumidor y Reclamos","Empleos, Discapacidades y Ayuda Social","Gestión Alimentaria y Agroindustrial","Infraestructura y Transporte Público","Movilidad Aduanera y Logística","Recursos Ambientales y Animales"];
+var SUBS=["Alcantarilla sin tapa o dañada","Tubería rota o fuga de agua","Drenaje tapado o inundación","Falta de agua"];
+var CASO="CAC-2026-0412873";
+var STEP=["Abrir el navegador","Buscar y entrar a 311.gob.pa","Tocar “Reporta tu caso”","Confirmar que no es una emergencia","Elegir el tipo de caso","Elegir la categoría","Elegir el problema específico","Ver quién atenderá tu caso","Describir lo que pasó","Marcar la ubicación","Dar puntos de referencia","Adjuntar una foto","Escribir tus datos de contacto","Aceptar la declaración","Revisar y enviar","Guardar tu número de caso","Dar seguimiento al caso","Confirmar si se resolvió"];
+var S2I={phone:0,google:1,results:1,home311:2,emerg:3,tipo:4,cat:5,sub:6,asig:7,desc:8,ubic:9,ref:10,foto:11,datos:12,decl:13,resumen:14,listo:15,seg:16,cierre:17};
+function cur(){return P[I]}
+function go(s){P=P.slice(0,I+1);P.push(s);I++;render()}
+function toast(m){T=m;render();clearTimeout(tt);tt=setTimeout(function(){T="";render()},3000)}
+function nx(k){return k.filter(function(x){return !F[x]})[0]}
+function fld(k,l,ph,hk,tall){return '<div class="lbl">'+l+'</div><div class="inp'+(F[k]?' fill':'')+(hk==k?' hint':'')+'" data-act="fill" data-k="'+k+'"'+(tall?' style="min-height:68px"':'')+'>'+(F[k]?V[k]:ph)+'</div>'}
+function btn(l,to,ok,c){return '<button class="btn '+(c||'')+(ok?' hint':' off')+'" data-act="go" data-to="'+to+'" data-ok="'+(ok?1:0)+'">'+l+'</button>'}
+function br(u,inner){return '<div class="bar"><span>🔒</span><div class="url">'+u+'</div><span class="tabs">1</span></div><div class="page">'+inner+'</div>'}
+function hd(){return '<div class="hd311"><b>311</b><span>Centro de Atención Ciudadana<br>Gobierno de Panamá</span></div>'}
+function opt(l,sm,a,att,sel,h,chk){return '<button class="opt'+(chk?' chk':'')+(sel?' sel':'')+(h?' hint':'')+'" data-act="'+a+'" '+att+'><i></i><div>'+l+(sm?'<small>'+sm+'</small>':'')+'</div></button>'}
+var U="panamaconecta.gob.pa/311";
+function html(){
+  var s=cur(),h='<div class="status"><span>10:15</span><span>5G ▮▮▮</span></div>',m="Esta opción no se usa en este paso.";
+  if(s=="phone")h+='<div class="wall"><div class="apps"><button class="app hint" data-act="go" data-to="google"><i>🌐</i>Navegador</button><button class="app" data-act="toast" data-m="'+m+'"><i>📞</i>Teléfono</button><button class="app" data-act="toast" data-m="'+m+'"><i>📷</i>Cámara</button><button class="app" data-act="toast" data-m="'+m+'"><i>💬</i>Mensajes</button></div></div>';
+  if(s=="google")h+=br("google.com",'<div class="glogo">Google</div><div class="sbox'+(typed?' on':' hint')+'" data-act="typed">'+(typed?'311 panamá reportar caso':'🔍 Buscar o escribir URL')+'</div>'+(typed?'<div style="margin-top:12px"><button class="sug hint" data-act="go" data-to="results">🔍 <b>311 panamá reportar caso</b></button><button class="sug" data-act="toast" data-m="Usa la primera sugerencia.">🔍 311 panamá <b>número de teléfono</b></button></div>':''));
+  if(s=="results")h+=br("google.com/search?q=311+panamá",'<button class="res" data-act="toast" data-m="⚠️ Los anuncios y sitios de terceros pueden pedirte datos o dinero. Usa solo el sitio oficial .gob.pa."><small><span class="ad">Anuncio</span>denuncias-rapidas-pty.com</small><b>Denuncia YA – Gestionamos tu caso</b><p>Evita filas. Servicio con costo. Envíanos tu cédula…</p></button><button class="res hint" data-act="go" data-to="home311"><small>311.gob.pa</small><b>311 Panamá · Centro de Atención Ciudadana</b><p>Reporta tu caso, queja, denuncia o sugerencia. Sitio oficial del Gobierno de Panamá.</p></button><button class="res" data-act="toast" data-m="No es el sitio oficial: termina en .net, no en .gob.pa."><small>311panama-reclamos.net</small><b>311 Panamá reclamos en línea</b><p>Presenta tu reclamo aquí…</p></button>');
+  if(s=="home311")h+=br("311.gob.pa",hd()+'<div class="pad"><div class="ban">📢 Atención 24/7 para denuncias, quejas y sugerencias. También hay chat con un agente.</div><button class="btn org hint" data-act="go" data-to="emerg" data-ok="1">Reporta tu caso</button><button class="opt" data-act="toast" data-m="También puedes llamar gratis al 3-1-1, pero aquí practicamos el portal."><i></i>Llamar al 3-1-1</button><button class="opt" data-act="toast" data-m="Más adelante verás cómo consultar tu caso."><i></i>Consultar mi caso</button></div>');
+  if(s=="emerg"){h+=br(U,hd()+'<div class="pad">'+(F.em?'<div class="alert"><b>🚨 Llama al 911 ahora.</b><br>El 311 no atiende emergencias. Si hay peligro inmediato o personas heridas, no sigas con este formulario.</div><button class="btn ghost" data-act="em0">Volver</button>':'<div class="hdt">Antes de empezar</div><div style="font-size:.84rem;line-height:1.5">¿Hay alguien en peligro o heridos en este momento, o se está cometiendo un delito?</div><button class="opt" data-act="em1"><i></i><div>🚨 Sí, es una emergencia</div></button><button class="opt hint" data-act="go" data-to="tipo" data-ok="1"><i></i><div>No es una emergencia, continuar</div></button>')+'</div>')}
+  if(s=="tipo")h+=br(U,hd()+'<div class="pad"><div class="hdt">¿Qué deseas hacer?</div>'+TIPOS.map(function(t,i){return opt(t[0],t[1],"tipo",'data-i="'+i+'"',tipo==i,i==0&&tipo<0)}).join("")+btn("Continuar","cat",tipo>=0)+'</div>');
+  if(s=="cat")h+=br(U,hd()+'<div class="pad"><div class="hdt">¿Qué tipo de caso desea reportar?</div><div class="inp" data-act="toast" data-m="Aquí también puedes buscar por palabras clave.">🔍 Buscar por palabras clave</div>'+CATS.map(function(t,i){return opt(t,"","cat",'data-i="'+i+'"',cat==i,i==0&&cat<0)}).join("")+btn("Continuar","sub",cat>=0)+'</div>');
+  if(s=="sub")h+=br(U,hd()+'<div class="pad"><div class="hdt">'+CATS[cat]+'</div><div class="lbl">¿Cuál es el problema?</div>'+SUBS.map(function(t,i){return opt(t,"","sub",'data-i="'+i+'"',sub==i,i==0&&sub<0)}).join("")+btn("Continuar","asig",sub>=0)+'</div>');
+  if(s=="asig")h+=br(U,hd()+'<div class="pad"><div class="hdt">¿Quién atenderá tu caso?</div><div class="tl"><div class="d"><i></i>1. Tú registras el caso</div><div class="n"><i></i>2. El sistema 311 lo asigna a la entidad que corresponde</div><div><i></i>3. La entidad lo atiende y se confirma contigo</div></div><div style="font-size:.78rem;line-height:1.5">No tienes que buscar a qué institución va: el sistema la asigna según tu categoría y problema.</div>'+btn("Entendido, continuar","desc",true)+'</div>');
+  if(s=="desc"){var k=nx(["desc"]);h+=br(U,hd()+'<div class="pad"><div class="hdt">Cuéntanos qué pasó</div>'+fld("desc","Descripción del caso","Describe qué pasa, desde cuándo y por qué es un problema",k,1)+'<div class="ban" style="background:#eef3ff;border-color:#c8d6f5">💡 Sé claro y respetuoso. Incluye qué, dónde y desde cuándo. No pongas datos de terceros que no sean necesarios.</div>'+btn("Continuar","ubic",!k)+'</div>')}
+  if(s=="ubic"){h+=br(U,hd()+'<div class="pad"><div class="hdt">¿Dónde está el problema?</div><div class="map">'+(loc==2?'<div class="pin">📍</div>':'')+'</div>'+(loc==2?'<div class="okb">✓ Ubicación marcada en el mapa</div>':'<button class="btn org hint" data-act="loc1">📍 Usar mi ubicación actual</button>')+btn("Continuar","ref",loc==2)+'</div>')+(loc==1?'<div class="dim"><div class="dlg">¿Permitir que el navegador acceda a tu ubicación?<button class="hint" data-act="loc2">Permitir mientras se usa la app</button><button data-act="toast" data-m="Sin ubicación puedes marcarla a mano, pero aquí toca Permitir.">No permitir</button></div></div>':'')}
+  if(s=="ref"){var k2=nx(["ref"]);h+=br(U,hd()+'<div class="pad"><div class="hdt">Puntos de referencia</div><div style="font-size:.8rem;line-height:1.5">En Panamá las direcciones no siempre son claras. Ayuda con lugares conocidos cercanos.</div>'+fld("ref","Referencia","Ej.: frente a…, al lado de…",k2,1)+btn("Continuar","foto",!k2)+'</div>')}
+  if(s=="foto")h+=br(U,hd()+'<div class="pad"><div class="hdt">Adjunta una foto (opcional)</div>'+(ph?'<div class="thumb">🕳️</div><div class="okb">✓ foto_alcantarilla.jpg adjunta</div>':'<button class="btn org hint" data-act="ph">📷 Tomar o adjuntar foto</button>')+'<div class="ban" style="background:#eef3ff;border-color:#c8d6f5">💡 Enfoca el problema. Evita que salgan rostros de personas, sobre todo menores.</div>'+btn("Continuar","datos",ph)+'</div>');
+  if(s=="datos"){var k3=nx(["nom","ced","tel","mail"]);h+=br(U,hd()+'<div class="pad"><div class="hdt">Tus datos de contacto</div><div style="font-size:.78rem;line-height:1.5">Se piden para darte seguimiento hasta que el caso se cierre.</div>'+fld("nom","Nombre completo","Como aparece en tu cédula",k3)+fld("ced","Cédula","8-000-0000",k3)+fld("tel","Teléfono","0000-0000",k3)+fld("mail","Correo (opcional)","tucorreo@ejemplo.com",k3)+btn("Continuar","decl",!k3)+'</div>')}
+  if(s=="decl")h+=br(U,hd()+'<div class="pad"><div class="hdt">Declaración</div>'+opt("Declaro que la información que doy es verdadera","","dk",'data-i="0"',dk[0],!dk[0],1)+opt("Autorizo que me contacten para dar seguimiento a mi caso","","dk",'data-i="1"',dk[1],dk[0]&&!dk[1],1)+btn("Continuar","resumen",dk[0]&&dk[1])+'</div>');
+  if(s=="resumen")h+=br(U,hd()+'<div class="pad"><div class="hdt">Revisa antes de enviar</div><div class="sum"><div><span>Tipo</span><b>'+TIPOS[tipo][0]+'</b></div><div><span>Categoría</span><b>'+CATS[cat]+'</b></div><div><span>Problema</span><b>'+SUBS[sub]+'</b></div><div><span>Ubicación</span><b>📍 Marcada en el mapa</b></div><div><span>Referencia</span><b>'+V.ref+'</b></div><div><span>Foto</span><b>1 adjunta</b></div><div><span>Contacto</span><b>'+V.nom+'<br>'+V.ced+' · '+V.tel+'</b></div></div>'+(sending?'<button class="btn off">Enviando… ⏳</button>':'<button class="btn hint" data-act="send">Enviar caso</button>')+'</div>');
+  if(s=="listo")h+=br(U,hd()+'<div class="pad" style="text-align:center"><div style="font-size:2.6rem">✅</div><div class="hdt">¡Caso registrado!</div><div class="case">Tu número de caso<b>'+CASO+'</b><small style="color:#6b7694">(ejemplo)</small></div><div style="font-size:.8rem;line-height:1.5">Guárdalo: con él puedes darle seguimiento en el portal o llamando al 311.</div>'+(cp?'<div class="okb">✓ Número copiado</div>':'<button class="btn ghost hint" data-act="cp">📋 Copiar número de caso</button>')+btn("Continuar","seg",cp)+'</div>');
+  if(s=="seg")h+=br("311.gob.pa/seguimiento",hd()+'<div class="pad"><div class="hdt">Seguimiento de tu caso</div><div class="lbl">Número de caso</div><div class="inp fill">'+CASO+'</div>'+(sg?'<div class="tl"><div class="d"><i></i>Registrado</div><div class="n"><i></i>Asignado a la entidad · en gestión</div><div><i></i>Atendido</div><div><i></i>Cerrado con confirmación</div></div><div class="ban">⏱️ Algunas entidades tienen hasta 30 días calendario para responder. Si pasa ese tiempo, llama al 311 con tu número de caso.</div>'+btn("Continuar","cierre",true):'<button class="btn org hint" data-act="sg">Consultar mi caso</button>')+'</div>');
+  if(s=="cierre")h+=br("311.gob.pa/seguimiento",hd()+'<div class="pad"><div class="hdt">Pasaron los días…</div><div style="font-size:.84rem;line-height:1.5">La entidad atendió tu caso y el 311 te contacta para confirmar. ¿Quedó resuelto el problema?</div>'+(cl==0?'<button class="btn hint" data-act="cl1">Sí, ya la taparon</button><button class="btn ghost" data-act="cl2">No, sigue igual</button>':cl==1?'<div class="okb">✓ Caso cerrado. Gracias por reportar: tu aviso ayuda a toda la comunidad.</div><button class="btn hint" data-act="fin">Finalizar práctica</button>':'<div class="ban">Llama al 311 (gratis, 24 horas) con tu número de caso <b>'+CASO+'</b> y explica que no se resolvió, para que lo revisen otra vez.</div><button class="btn hint" data-act="fin">Finalizar práctica</button>')+'</div>');
+  h+=(T?'<div class="toast">'+T+'</div>':'')+'<div class="sys"><button data-act="n" data-d="b" aria-label="Atrás"'+(I>0?'':' disabled')+'>◀</button><button data-act="n" data-d="h" aria-label="Inicio">●</button><button data-act="n" data-d="f" aria-label="Adelante"'+(I<P.length-1?'':' disabled')+'>▶</button></div>';
+  return h}
+var INFO={
+phone:["Pantalla de inicio","Abre tu navegador","Toca el ícono del navegador (Chrome, Safari u otro)."],
+google:["Buscar","Busca “311 panamá reportar caso”","Toca la barra y elige la primera sugerencia. También puedes escribir 311.gob.pa directo."],
+results:["Resultados","Elige el sitio oficial","Fíjate en que termine en .gob.pa. Los anuncios y los sitios con otros finales no son oficiales."],
+home311:["Portal 311","Toca “Reporta tu caso”","El portal 311 atiende quejas, denuncias y sugerencias las 24 horas. El registro te lleva al sistema de casos del Gobierno."],
+emerg:["Seguridad primero","Confirma que no es una emergencia","El 311 no es para emergencias. Si hay peligro ahora, toca “Es una emergencia” para ver qué hacer. Si no, continúa."],
+tipo:["Tipo de caso","Elige qué quieres hacer","Puedes hacer un reporte, queja, denuncia, sugerencia o consulta. Elige “Reporte ciudadano” y continúa."],
+cat:["Categoría","Elige la categoría","Escoge el tema que más se parece a tu problema, o busca por palabras clave. Una alcantarilla va en “Agua, Alcantarillados y Lluvias”."],
+sub:["Problema","Elige el problema específico","Mientras más preciso, más rápido se asigna a la entidad correcta."],
+asig:["Asignación","Así se asigna tu caso","No tienes que saber qué institución atiende: el sistema 311 asigna el caso a la entidad que corresponde."],
+desc:["Descripción","Cuenta qué pasó","Toca el campo para escribir. Explica qué ocurre y por qué es un problema, con respeto y sin datos de terceros innecesarios."],
+ubic:["Ubicación","Marca dónde está el problema","Toca “Usar mi ubicación actual” y permite el acceso. Solo hazlo estando en el lugar o confirma el punto en el mapa."],
+ref:["Referencias","Da puntos de referencia","Ayuda mucho porque las direcciones en Panamá no siempre son claras: tiendas, paradas, esquinas."],
+foto:["Evidencia","Adjunta una foto","Una foto ayuda a que la entidad entienda el problema. Evita que salgan rostros de personas."],
+datos:["Tus datos","Escribe tus datos de contacto","Toca cada campo. Se piden para darte seguimiento hasta cerrar el caso."],
+decl:["Declaración","Acepta la declaración","Confirma que la información es verdadera y autoriza el contacto para el seguimiento."],
+resumen:["Revisión","Revisa y envía","Verifica que todo esté correcto. Si algo está mal, usa ◀ para corregirlo. Luego toca “Enviar caso”."],
+listo:["Número de caso","Guarda tu número de caso","Es la clave para dar seguimiento. Cópialo o anótalo antes de seguir."],
+seg:["Seguimiento","Consulta cómo va tu caso","Con tu número de caso puedes ver en qué etapa está, en el portal o llamando al 311."],
+cierre:["Cierre","Confirma si se resolvió","El 311 confirma contigo la solución. Prueba las dos respuestas con ◀ para ver qué hacer en cada caso."]};
+function render(){
+  document.getElementById("screen").innerHTML=html();
+  var c=S2I[cur()],i=INFO[cur()];
+  document.getElementById("n").textContent="Paso "+(c+1)+" de "+STEP.length+" · "+i[0];
+  document.getElementById("t").textContent=i[1];document.getElementById("d").textContent=i[2];
+  document.getElementById("p").style.width=((c+1)/STEP.length*100)+"%";
+  document.getElementById("list").innerHTML=STEP.map(function(l,k){return '<li class="'+(k<c?'done':k==c?'now':'')+'"><b>'+(k<c?'✓':k+1)+'</b>'+l+'</li>'}).join("")}
+document.getElementById("screen").addEventListener("click",function(e){
+  var el=e.target.closest("[data-act]");if(!el||el.disabled)return;var d=el.dataset,a=d.act;
+  if(a=="n"){if(d.d=="b"&&I>0)I--;else if(d.d=="f"&&I<P.length-1)I++;else if(d.d=="h"){go("phone");return}render();return}
+  if(a=="go"){if(d.ok==="0"){el.classList.add("shake");toast("Completa primero este paso.");return}go(d.to);return}
+  if(a=="typed"){typed=1;render();return}
+  if(a=="fill"){F[d.k]=1;render();return}
+  if(a=="em1"){F.em=1;render();return}
+  if(a=="em0"){F.em=0;render();return}
+  if(a=="tipo"){tipo=+d.i;render();return}
+  if(a=="cat"){cat=+d.i;sub=-1;render();return}
+  if(a=="sub"){sub=+d.i;render();return}
+  if(a=="loc1"){loc=1;render();return}
+  if(a=="loc2"){loc=2;render();return}
+  if(a=="ph"){ph=1;render();return}
+  if(a=="dk"){dk[+d.i]=dk[+d.i]?0:1;render();return}
+  if(a=="send"){sending=1;render();setTimeout(function(){sending=0;go("listo")},1500);return}
+  if(a=="cp"){cp=1;toast("📋 Número copiado: "+CASO);return}
+  if(a=="sg"){sg=1;render();return}
+  if(a=="cl1"){cl=1;render();return}
+  if(a=="cl2"){cl=2;render();return}
+  if(a=="fin"){if(window.parent!==window)window.parent.postMessage({type:"abrecaminos-report311-complete"},window.location.origin);P=["phone"];I=0;typed=0;tipo=-1;cat=-1;sub=-1;F={};loc=0;ph=0;dk=[0,0];sending=0;cp=0;sg=0;cl=0;render();return}
+  if(a=="toast"){el.classList.add("shake");toast(d.m)}});window.addEventListener("message",function(event){
+  if(event.origin!==window.location.origin||event.source!==window.parent||event.data?.type!=="abrecaminos-reference-accessibility")return;
+  document.documentElement.dataset.theme=event.data.dark?"dark":"light";
+  document.documentElement.classList.toggle("big-text",!!event.data.large);
+  document.documentElement.classList.toggle("high-contrast",!!event.data.contrast);
+});
+render();
+</script>
+</body>
+</html>
